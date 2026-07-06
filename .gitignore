@@ -1,0 +1,19 @@
+# Public repository mode
+# This repository is intended as a public project page, not a source release.
+# Ignore everything by default, then allow only public-facing files.
+*
+
+!.gitignore
+!README.md
+!LICENSE.txt
+
+!docs/
+docs/*
+!docs/user_guide.md
+!docs/wiki/
+docs/wiki/*
+!docs/wiki/player_global_config.md
+
+# OS files
+.DS_Store
+Thumbs.db
