@@ -13,7 +13,7 @@
 config/infinite_card/config.json
 ```
 
-如果使用开发客户端或自定义实例，配置文件会位于该实例目录下的同一路径：
+如果使用自定义客户端或服务器实例，配置文件会位于该实例目录下的同一路径：
 
 ```text
 <instance>/config/infinite_card/config.json
