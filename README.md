@@ -27,6 +27,18 @@ The mod creates an in-world card battle board. Use barrels, bells, card items, b
 
 [Player Guide](docs/user_guide.md)
 
+## Screenshots
+
+![Ocean ruins battle board](docs/screenshots/ocean-ruins-battle.png)
+
+![Ghast boss battle](docs/screenshots/ghast-boss-battle.png)
+
+![Crypt battle with affixes](docs/screenshots/crypt-affix-battle.png)
+
+![Current card pool GUI](docs/screenshots/card-pool-gui.png)
+
+![Mob almanac](docs/screenshots/mob-almanac.png)
+
 ## Configuration
 
 Server owners and players can configure supported global defaults such as startup behavior, default language, difficulty, BGM, and feedback prompts.

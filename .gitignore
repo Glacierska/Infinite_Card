@@ -10,6 +10,9 @@
 !docs/
 docs/*
 !docs/user_guide.md
+!docs/screenshots/
+docs/screenshots/*
+!docs/screenshots/*.png
 !docs/wiki/
 docs/wiki/*
 !docs/wiki/player_global_config.md
