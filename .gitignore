@@ -9,7 +9,11 @@
 
 !docs/
 docs/*
+!docs/README.md
 !docs/user_guide.md
+!docs/player_wiki/
+docs/player_wiki/*
+!docs/player_wiki/*.md
 !docs/screenshots/
 docs/screenshots/*
 !docs/screenshots/*.png

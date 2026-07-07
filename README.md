@@ -23,9 +23,13 @@ Start a run in-game with:
 /ic run start
 ```
 
-The mod creates an in-world card battle board. Use barrels, bells, card items, board lanes, and spawned units to play battles. See the player guide for more details:
+The mod creates an in-world card battle board. Use barrels, bells, card items, board lanes, and spawned units to play battles. See the player Wiki for full rules, cards, sigils, bosses, events, server config, and recovery commands:
 
-[Player Guide](docs/user_guide.md)
+[Player Wiki](docs/player_wiki/README.md)
+
+The short legacy entry page is still available here:
+
+[Quick Player Guide](docs/user_guide.md)
 
 ## Screenshots
 
@@ -41,7 +45,7 @@ The mod creates an in-world card battle board. Use barrels, bells, card items, b
 
 ## Configuration
 
-Server owners and players can configure supported global defaults such as startup behavior, default language, difficulty, BGM, and feedback prompts.
+Server owners and players can configure supported global defaults such as startup behavior, default language, difficulty, and BGM.
 
 [Player Global Config](docs/wiki/player_global_config.md)
 
