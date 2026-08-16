@@ -22,7 +22,7 @@ config/infinite_card/config.json
 | --- | --- |
 | `enabledOnStartup` | 服务器启动时是否默认启用 Infinite Card。 |
 | `defaultLanguage` | 新玩家默认语言，当前支持 `zh_cn` 和 `en_us`。 |
-| `defaultDifficulty` | 新玩家默认难度：`newcomer`、`intern`、`veteran`。 |
+| `defaultDifficulty` | 新玩家默认难度：`newcomer`、`intern`、`veteran`、`master`。 |
 | `allowPlayerDifficultySelection` | 是否允许玩家自己切换难度。 |
 | `defaultBgmEnabled` | 新玩家默认是否开启 BGM。 |
 | `allowPlayerBgmToggle` | 是否允许玩家自己开关 BGM。 |
@@ -73,7 +73,13 @@ config/infinite_card/config.json
 /ic battle boss warden
 /ic battle boss wither
 /ic battle boss dragon
+/ic battle debug chaos list
+/ic battle debug chaos contact <lane>
+/ic battle debug chaos superposition <lane>
+/ic battle debug chaos boundary <lane> <sigil> <weight>
 ```
+
+混沌调试命令只作用于当前战斗中的己方单位。`contact` 和 `superposition` 主动触发叠相；`boundary` 可直接注入 `GRAY_AREA`、`SHABRIRI_GRAPE`、`TRANSCENDENT_ASCENSION`、`ZERO_SUM_WAGER` 或 `LIFE_LINK`，熵权范围为 1-4。失序相的随机池已经接入正式规则，调试命令只用于观察当前状态，不会替代局外法典事务。
 
 ## 发给玩家的最低说明
 
@@ -83,4 +89,3 @@ config/infinite_card/config.json
 2. 战斗中右键桶抽牌，右键绿色 lane 出牌，敲铃结束回合。
 3. 卡住时输入 `/ic restart`。
 4. 图鉴和当前卡池都在热栏物品里。
-

@@ -10,16 +10,25 @@
 !docs/
 docs/*
 !docs/README.md
-!docs/user_guide.md
+!docs/CHANGELOG.md
+!docs/*.md
+!docs/*.json
+!docs/*.html
+!docs/ui_style_and_story_mode.md
+!docs/mode_system_design.md
+!docs/long_term_roadmap.md
 !docs/player_wiki/
 docs/player_wiki/*
 !docs/player_wiki/*.md
-!docs/screenshots/
-docs/screenshots/*
-!docs/screenshots/*.png
+!docs/story_packs/
+docs/story_packs/*
+!docs/story_packs/*.md
+!docs/card_art_pipeline.md
 !docs/wiki/
 docs/wiki/*
-!docs/wiki/player_global_config.md
+!docs/wiki/*.md
+
+# Publishing scratch files. Curated release PNGs remain allowed above.
 
 # OS files
 .DS_Store

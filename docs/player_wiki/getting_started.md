@@ -13,9 +13,8 @@
 
 ## 开始一次 run
 
-主要入口有三种：
+主要入口有两种：
 
-- 按 `R` 打开 Infinite Card run 面板。
 - 使用热栏里的 `Infinite Card Run Map` / `Start Infinite Card Run`。
 - 如果有命令权限，输入 `/ic run start`。
 
@@ -56,4 +55,3 @@
 ```
 
 它会清理当前玩家的 Infinite Card 运行状态、还原战斗场地，并重新同步热栏入口。
-

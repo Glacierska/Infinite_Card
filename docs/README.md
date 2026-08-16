@@ -1,91 +1,93 @@
 # Infinite Card 文档总览
 
-这个目录是 Infinite Card 的项目知识库。代码和配置仍然是最终事实来源；文档用于让开发者、设计师和 AI 助手快速理解系统、协作流程和当前设计意图。
+这个目录是 Infinite Card 的项目知识库。代码、`cards.json`、`balance/*.csv` 和运行时资源仍然是最终事实来源；文档用于让玩家、开发者、设计师和 AI 助手快速理解当前系统。
 
 ## 推荐阅读顺序
 
-1. [项目总览](yuque/00_project_brief.md)：给新成员或设计师看的项目入口。
-2. [当前游戏设计说明](wiki/game_design.md)：当前玩法、战斗、Boss、地图、奖励和反馈系统。
-3. [系统设计细节](Plugin_Details_for_Designers.md)：更详细的系统结构和出怪节奏说明。
-4. [项目结构地图](wiki/project_map.md)：代码目录、热点文件和修改位置。
-5. [开发任务板](wiki/development_tasks.md)：当前优先级和近期完成内容。
-6. [平衡模拟系统：两层判定设计](balance_simulation_two_layer_design.md)：当前模拟器如何区分卡牌强度和平衡节奏。
-7. [战斗词缀系统草案](battle_affix_system_design.md)：用于增加单局变化的战斗修饰器设计。
+1. [玩家 Wiki](player_wiki/README.md)：面向玩家和服主的发布用说明。
+2. [当前游戏设计说明](wiki/game_design.md)：当前玩法、战斗、Boss、路线、奖励、收藏和长期方向。
+3. [主题包系统](content_theme_packs.md)：跨 Adventure、PvP、Expedition 和 Siege 的内容包规划单位，首个主题包为 Village Raid。
+4. [PvE 平行故事线](pve_storyline_system.md)与 [Village Raid 完整故事包](story_packs/village_raid_story_pack.md)：run 内世界局势层、事件边界、完整文本和事件映射。
+5. [混沌熵与越界 Sigil](chaos_entropy_system.md)：五个相位、动态试炼、混沌法典、灰域、夏波莉莉的葡萄、超凡升天、零和赌契、生命联结和小数战斗值。
+6. [项目结构地图](wiki/project_map.md)：代码目录、热点文件、资源路径和验证命令。
+7. [开发任务板](wiki/development_tasks.md)：当前 P0/P1/P2 任务和已经冻结的设计方向。
+8. [卡牌图片生成流程](card_art_pipeline.md)：卡牌美术、图层合成、资源目录和生成脚本。
+9. [资源资产与运行时资源管理规范](resource_asset_policy.md)：资源分层、manifest、debug-only 和校验脚本。
+10. [模式系统规格](mode_system_design.md)：PvP、私人服务器联动、模式候选、跨模式入口和后续深化边界。
+11. [据点防守完整概念](siege_mode.md)：第四模式的状态机、建造、卡牌部署、波次、恢复和实现顺序。
+12. [发布记录工作流](release_recording.md)：每个构建版本的 changelog、截图和平台文案记录方式。
+13. [版本更新记录](CHANGELOG.md)：面向 GitHub、Modrinth 和小黑盒发布的英文 changelog。
+
+## 玩家与发布
+
+| 文档 | 用途 | 状态 |
+| --- | --- | --- |
+| [player_wiki/README.md](player_wiki/README.md) | 玩家和服主完整 Wiki。 | 发布前重点维护。 |
+| [user_guide.md](user_guide.md) | 玩家快速入口，保留用于旧链接和短说明。 | 轻量维护。 |
+| [CHANGELOG.md](CHANGELOG.md) | 英文版本更新记录。 | 每次发版前更新。 |
+| [release_recording.md](release_recording.md) | 每个发布版本的截图、changelog、平台文案和构建版本绑定流程。 | 每次发版时使用。 |
+| [versioning_and_distribution.md](versioning_and_distribution.md) | 版本号、目标 MC 版本、分发和移植检查。 | 发版前更新。 |
 
 ## 开发 Wiki
 
 | 文档 | 用途 | 维护建议 |
 | --- | --- | --- |
-| [wiki/README.md](wiki/README.md) | Wiki 入口和维护规则。 | 系统级文档调整后同步更新。 |
-| [wiki/project_map.md](wiki/project_map.md) | 代码结构、主要包、热点文件、资源路径。 | 包结构或热点文件变化时更新。 |
-| [wiki/game_design.md](wiki/game_design.md) | 当前游戏内容快照。 | 玩法、Boss、节点、奖励变化时更新。 |
-| [wiki/development_tasks.md](wiki/development_tasks.md) | 活任务板和近期完成记录。 | 每轮较大开发后整理。 |
+| [wiki/README.md](wiki/README.md) | 开发 Wiki 入口和维护规则。 | 系统级文档调整后同步更新。 |
+| [wiki/project_map.md](wiki/project_map.md) | 源码包、热点文件、运行时资源路径。 | 包结构或资源路径变化时更新。 |
+| [wiki/game_design.md](wiki/game_design.md) | 当前游戏内容快照。 | 玩法、Boss、节点、奖励、收藏变化时更新。 |
+| [wiki/development_tasks.md](wiki/development_tasks.md) | 活任务板。 | 只记录当前有效任务和已冻结方向。 |
 | [wiki/card_config.md](wiki/card_config.md) | `cards.json` 配置和网页编辑器说明。 | 卡牌配置格式或编辑器流程变化时更新。 |
-| [wiki/player_global_config.md](wiki/player_global_config.md) | 面向玩家/服主的全局配置文件说明。 | 玩家默认设置、权限开关或配置命令变化时更新。 |
+| [wiki/player_global_config.md](wiki/player_global_config.md) | 面向玩家/服主的全局配置文件说明。 | 设置项、权限和语言策略变化时更新。 |
 | [wiki/vibe_coding_playbook.md](wiki/vibe_coding_playbook.md) | AI/开发协作规则、常见功能路径、验证命令。 | 工作流或验证命令变化时更新。 |
+| [wiki/creature_status_ui.md](wiki/creature_status_ui.md) | 生物头顶状态图标显示规范。 | 状态图标或显示格式变化时更新。 |
 
-## 设计与玩法文档
+## 系统设计
 
 | 文档 | 用途 | 状态 |
 | --- | --- | --- |
-| [Plugin_Details_for_Designers.md](Plugin_Details_for_Designers.md) | 给设计师看的完整系统设计细节，包括出怪节奏逻辑。 | 活跃维护。 |
-| [player_wiki/README.md](player_wiki/README.md) | 面向玩家和服主的发布用 Wiki，解释主要游戏机制、卡牌、状态、Boss、事件、词缀、配置和命令。 | 玩家测试和 GitHub 发布前重点维护。 |
-| [user_guide.md](user_guide.md) | 玩家快速入口，链接到完整玩家 Wiki。 | 保留用于旧链接和快速开始。 |
-| [design_direction.md](design_direction.md) | 设计方向和工程方向。 | 战略文档，低频维护。 |
+| [Plugin_Details_for_Designers.md](Plugin_Details_for_Designers.md) | 给设计师看的系统细节，包括战斗、出怪、节点、图鉴和语言。 | 活跃维护。 |
+| [card_inspect_system.md](card_inspect_system.md) | 卡牌检视界面的入口、布局、数据来源、旋转和蜡封规则。 | 已采用方案。 |
+| [content_theme_packs.md](content_theme_packs.md) | 主题包系统，定义同一主题如何平行填充 Adventure、PvP、Expedition 和 Siege。 | 内容扩充事实来源。 |
+| [pve_storyline_system.md](pve_storyline_system.md) | PvE 平行故事线、Village Raid 事件包、局势参数和精英模板。 | 已采纳方案。 |
+| [story_packs/village_raid_story_pack.md](story_packs/village_raid_story_pack.md) | Village Raid 的 25 个常规事件、6 个混沌事件、逐文本 ID 和事件效果映射。 | Adventure 文本事实来源；新增事件待分批实装。 |
+| [chaos_entropy_system.md](chaos_entropy_system.md) | 混沌熵相变、动态节点、法典事务、越界 Sigil、超越系数和一位小数战斗值规则。 | 相位、试炼、献祭、失序池和越界投放均已实现；独立正式图标待制作。 |
+| [card_art_pipeline.md](card_art_pipeline.md) | 卡牌图层合成、资源目录、生成脚本和未完成项。 | 美术事实来源。 |
+| [resource_asset_policy.md](resource_asset_policy.md) | 资源分层、manifest 字段、debug-only 边界和校验命令。 | 资源治理事实来源。 |
+| [ui_style_and_story_mode.md](ui_style_and_story_mode.md) | UI 风格、卡牌表现和剧本模式灵感。 | 设计归档，进入实现前刷新。 |
+| [mode_system_design.md](mode_system_design.md) | PvP、私人服务器联动、模式候选、跨模式资源配置、已采纳第四模式和三模式深化顺序。 | P0-03 至 P0-08 事实来源。 |
+| [siege_mode.md](siege_mode.md) | 据点防守的完整概念版规则、数据边界、恢复矩阵和实施阶段。 | P0-07 实现事实来源。 |
 | [long_term_roadmap.md](long_term_roadmap.md) | 长期功能路线图。 | 大版本规划时更新。 |
-| [versioning_and_distribution.md](versioning_and_distribution.md) | 版本号、发布和分发规则。 | 发版前更新。 |
-| [mob_card_deck.md](mob_card_deck.md) | 怪物卡、道具、印记、状态和主题牌组参考。 | 需注意：卡牌数值最终以 `cards.json` 为准，此文档需要定期刷新。 |
-| [battle_affix_system_design.md](battle_affix_system_design.md) | 战斗词缀系统草案，包括首批词缀、选择规则、UI 展示和模拟器接入。 | 进入实现后持续更新。 |
-| [affix_ai_handoff_template.md](affix_ai_handoff_template.md) | 给其他 AI 审查/迭代战斗词缀用的固定格式投喂模板，包含当前卡牌与 sigil 生态约束。 | AI 协作时使用。 |
-| [run_event_ai_handoff_template.md](run_event_ai_handoff_template.md) | 给其他 AI 审查/迭代地图事件节点用的固定格式投喂模板，包含当前卡组、当前事件、路线状态、pressure 和奖励池约束。 | AI 协作时使用。 |
-| [affix_review_project_grounded.json](affix_review_project_grounded.json) | 基于当前卡牌数值和 sigil 重新收敛后的词缀 JSON。 | 可作为下一轮 AI 投喂或实现前审查输入。 |
+| [mob_card_deck.md](mob_card_deck.md) | 怪物卡、道具、印记、状态和主题牌组参考。 | 参考文档；数值以 `cards.json` 为准。 |
+| [Event_Management_System.md](Event_Management_System.md) | 路线事件 schema、条件和效果说明。 | 事件系统参考。 |
+| [battle_affix_system_design.md](battle_affix_system_design.md) | 战斗词缀系统草案和候选池。 | 进入实现后继续收敛。 |
+| [affix_ai_handoff_template.md](affix_ai_handoff_template.md) | 战斗词缀 AI 审查投喂模板。 | 仅 AI 协作时使用。 |
+| [run_event_ai_handoff_template.md](run_event_ai_handoff_template.md) | 地图事件 AI 审查投喂模板。 | 仅 AI 协作时使用。 |
+| [affix_review_project_grounded.json](affix_review_project_grounded.json) | 词缀候选 JSON 审查输入。 | 词缀实现前复查。 |
 
-## 平衡与模拟文档
+## 平衡与模拟
 
 | 文档 | 用途 | 状态 |
 | --- | --- | --- |
-| [balance_simulation_two_layer_design.md](balance_simulation_two_layer_design.md) | 说明模拟器两层结构：卡牌相对强度决定数值，胜率决定出怪节奏。 | 活跃维护。 |
-| [spawn_pacing_formulas.md](spawn_pacing_formulas.md) | 出怪价值、波次压力、预算公式的 LaTeX 说明。 | 活跃维护。 |
-| [balance_watchlist.md](balance_watchlist.md) | 旧版模拟器下的风险观察清单。 | 可能过期，建议后续按新报告刷新或归档。 |
-| `../balance/*.csv` | 主题关键词、sigil 预算、卡牌主题适配数据。 | 平衡数据源，不在 `docs/` 里但应一起维护。 |
+| [balance_simulation_two_layer_design.md](balance_simulation_two_layer_design.md) | 模拟器两层结构：卡牌强度和出怪节奏。 | 活跃维护。 |
+| [spawn_pacing_formulas.md](spawn_pacing_formulas.md) | 出怪价值、波次压力、预算公式。 | 活跃维护。 |
+| `../balance/README.md` | 平衡 CSV 的目录说明。 | 平衡入口。 |
+| `../balance/*.csv` | 主题关键词、sigil 预算、卡牌主题适配数据。 | 平衡数据源。 |
 | `../balance/spawn_pacing.json` | 当前模拟器出怪节奏配置。 | 调整胜率和节奏压力时维护。 |
 
-## 音频文档
+## 音频
 
 | 文档 | 用途 | 状态 |
 | --- | --- | --- |
-| [music_system.md](music_system.md) | BGM 状态机、路由、资源结构、未来音频工作。 | 主音频文档。 |
-| [bgm_resources.md](bgm_resources.md) | Runtime OGG 和 generated WAV 的快速资源清单。 | 简短速查，保留。 |
+| [music_system.md](music_system.md) | BGM 状态机、路由、资源结构和未来音频工作。 | 主音频文档。 |
+| [bgm_resources.md](bgm_resources.md) | Runtime OGG 和 generated WAV 的快速资源清单。 | 简短速查。 |
 
-## 工具页面
+## 工具与资源
 
-| 文件 | 用途 | 状态 |
+| 路径 | 用途 | 状态 |
 | --- | --- | --- |
-| [card_deck_editor.html](card_deck_editor.html) | 卡牌 JSON 网页编辑器，被本地 dashboard 嵌入使用。 | 工具文件，不是普通阅读文档。 |
-
-## 语雀协作目录
-
-`docs/yuque/` 是给两人协作和语雀导入准备的文档空间。
-
-| 文档 | 用途 |
-| --- | --- |
-| [yuque/README.md](yuque/README.md) | 语雀目录结构和维护原则。 |
-| [yuque/00_project_brief.md](yuque/00_project_brief.md) | 项目首页/项目简介。 |
-| [yuque/03_collaboration_workflow.md](yuque/03_collaboration_workflow.md) | 双人协作流程。 |
-| [yuque/04_design_handoff_template.md](yuque/04_design_handoff_template.md) | 设计交接模板。 |
-| [yuque/05_feature_prd_template.md](yuque/05_feature_prd_template.md) | 功能需求模板。 |
-| [yuque/06_playtest_feedback_template.md](yuque/06_playtest_feedback_template.md) | 测试反馈模板。 |
-| [yuque/07_balance_workflow.md](yuque/07_balance_workflow.md) | 平衡性调整流程。 |
-| [yuque/08_decision_log.md](yuque/08_decision_log.md) | 决策记录。 |
-| [yuque/09_release_checklist.md](yuque/09_release_checklist.md) | 版本验收清单。 |
-
-## 待确认删除或归档
-
-以下文件我没有删除，需要你确认后再处理：
-
-| 文件 | 建议 | 原因 |
-| --- | --- | --- |
-| `docs/wiki.zip` | 建议删除或移出仓库。 | 看起来是 `docs/wiki/` 的压缩副本，不是可维护源文档，容易和真实 wiki 漂移。 |
-| [balance_watchlist.md](balance_watchlist.md) | 建议刷新后保留，或移动到 `docs/archive/`。 | 内容基于旧版模拟器风险清单；当前模拟器已经拆成“卡牌强度”和“出怪节奏”两层。 |
-
-确认删除前，不会移除这些文件。
+| [card_deck_editor.html](card_deck_editor.html) | 卡牌 JSON 网页编辑器，被本地 dashboard 嵌入使用。 | 工具文件。 |
+| `../tools/` | 卡牌渲染、音频、平衡模拟和资源注入脚本。 | 工具目录。 |
+| `../assets/mob_images/` | 开发预览用完整生物渲染图。 | 发布前需授权审查。 |
+| `../assets/card_art_assets/` | 卡牌模板、图层、图标、卡背、蜡封、卡包和生成产物。 | 开发期资源中心。 |
+| `../assets/release_assets/` | 发布图、展示图和宣传资产。 | 发布资产目录。 |
+| `../assets/release_records/` | 每个构建版本的 changelog、截图副本和平台发布文案。 | 发布记录目录。 |

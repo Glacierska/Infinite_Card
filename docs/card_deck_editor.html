@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite Card Deck Editor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #15130f;
+      --panel: #211b15;
+      --panel-2: #2c241c;
+      --line: #4c4032;
+      --text: #efe5cd;
+      --muted: #a99d87;
+      --gold: #e8c46a;
+      --green: #78c96b;
+      --red: #d66a5f;
+      --blue: #7aa5d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(21, 19, 15, 0.96);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    aside,
+    section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    aside {
+      position: sticky;
+      top: 78px;
+      align-self: start;
+      padding: 12px;
+    }
+
+    section {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .toolbar,
+    .filters,
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar {
+      justify-content: flex-end;
+    }
+
+    .filters {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel-2);
+    }
+
+    button,
+    .file-button {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #382e22;
+      color: var(--text);
+      padding: 8px 10px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover,
+    .file-button:hover {
+      border-color: var(--gold);
+    }
+
+    button.primary {
+      background: #60491f;
+      color: #fff3c0;
+      border-color: #8b6a27;
+    }
+
+    button.danger {
+      color: #ffd5d0;
+      border-color: #83463d;
+      background: #452421;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #17130f;
+      color: var(--text);
+      padding: 7px 8px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .side-block {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status {
+      padding: 10px;
+      border-radius: 6px;
+      background: #17130f;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .status strong {
+      color: var(--gold);
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #17130f;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 92px 110px 98px 70px 70px 90px 1fr 1fr 1.5fr 72px;
+      gap: 1px;
+      min-width: 1290px;
+      background: var(--line);
+    }
+
+    .grid.items {
+      grid-template-columns: 120px 110px 120px 120px 1fr 72px;
+      min-width: 820px;
+    }
+
+    .grid.sigils {
+      grid-template-columns: 220px 1fr 72px;
+      min-width: 720px;
+    }
+
+    .cell {
+      min-width: 0;
+      padding: 8px;
+      background: var(--panel);
+    }
+
+    .head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #34291e;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: calc(100vh - 178px);
+    }
+
+    .card-id {
+      font-family: Consolas, monospace;
+      color: var(--blue);
+    }
+
+    .invalid {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px var(--red) inset;
+    }
+
+    .warn {
+      color: #f2b36b;
+    }
+
+    .multi-select {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 8px;
+      max-height: 112px;
+      overflow: auto;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #17130f;
+    }
+
+    .multi-select label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      color: var(--text);
+      font-size: 11px;
+    }
+
+    .multi-select input {
+      width: auto;
+      margin: 0;
+    }
+
+    .multi-select span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 12px 0;
+      background: var(--panel-2);
+    }
+
+    .tabs button.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: #17130f;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .toolbar {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Infinite Card Deck Editor</h1>
+      <div class="subtitle">Offline editor for Infinite Card card config. Import cards.json, edit cards, export game-ready JSON.</div>
+    </div>
+    <div class="toolbar">
+      <button id="loadProjectConfig">Load from Project cards.json</button>
+      <button id="saveProjectConfig" class="primary">Save to Project cards.json</button>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <div class="side-block">
+        <label>
+          Search
+          <input id="search" placeholder="id, tribe, sigil, role">
+        </label>
+        <label>
+          Rarity
+          <select id="rarityFilter">
+            <option value="">All</option>
+            <option>Common</option>
+            <option>Uncommon</option>
+            <option>Rare</option>
+            <option>Boss</option>
+          </select>
+        </label>
+        <label>
+          Type
+          <select id="typeFilter">
+            <option value="">All</option>
+            <option>Creature</option>
+            <option>Block</option>
+            <option>Item</option>
+          </select>
+        </label>
+        <label>
+          Sort
+          <select id="sortMode">
+            <option value="source">Source order</option>
+            <option value="id">ID</option>
+            <option value="type">Type</option>
+            <option value="rarity">Rarity</option>
+            <option value="materials">Materials cost</option>
+            <option value="sacrifices">Sacrifice cost</option>
+            <option value="cost">Total cost weight</option>
+            <option value="attack">Attack</option>
+            <option value="health">Health</option>
+            <option value="totalStats">Attack + Health</option>
+            <option value="attackHealthDelta">Attack - Health</option>
+            <option value="sigilCount">Sigil count</option>
+            <option value="tribeCount">Tribe count</option>
+            <option value="role">Role text</option>
+          </select>
+        </label>
+        <label>
+          Direction
+          <select id="sortDirection">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+        <button id="applySortOrder" class="file-button" title="Rewrite the current card tab order in the exported cards.json. Filters are ignored; the full active tab is reordered by the selected sort.">Apply Sort to JSON Order</button>
+      </div>
+
+      <div class="side-block">
+        <button id="addCreature">Add Creature</button>
+        <button id="addItem">Add Item</button>
+        <button id="validate">Validate</button>
+      </div>
+
+      <div id="summary" class="summary"></div>
+      <div id="status" class="status">Import cards.json to begin.</div>
+    </aside>
+
+    <section>
+      <div class="tabs">
+        <button id="tabCreatures" class="active">Creature Cards</button>
+        <button id="tabItems">Item Cards</button>
+        <button id="tabSigils">Sigils</button>
+        <button id="tabJson">JSON Preview</button>
+      </div>
+      <div class="filters">
+        <span class="pill">Cost format: materials / sacrifices</span>
+        <span class="pill warn">Theme decks are preserved, not rewritten.</span>
+      </div>
+      <div id="creaturePanel" class="table-wrap"></div>
+      <div id="itemPanel" class="table-wrap hidden"></div>
+      <div id="sigilPanel" class="table-wrap hidden"></div>
+      <div id="jsonPanel" class="hidden" style="padding:12px">
+        <textarea id="jsonPreview" spellcheck="false" style="min-height:calc(100vh - 210px); font-family:Consolas, monospace;"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SAMPLE_CONFIG = {
+      schemaVersion: 1,
+      sigils: [
+        { sigil: "FLYING", description: "Can bypass ground blockers unless countered by reach-style rules." },
+        { sigil: "EXPLODE_ON_DEATH", description: "Triggers death explosion." }
+      ],
+      cards: [
+        {
+          id: "zombie",
+          type: "CREATURE",
+          cost: { materials: 2, sacrifices: 0 },
+          attack: 1,
+          health: 2,
+          rarity: "COMMON",
+          tribes: ["PLAINS"],
+          sigils: []
+        },
+        {
+          id: "skeleton",
+          type: "CREATURE",
+          cost: { materials: 2, sacrifices: 0 },
+          attack: 2,
+          health: 1,
+          rarity: "COMMON",
+          tribes: ["PLAINS"],
+          sigils: []
+        },
+        {
+          id: "bread",
+          type: "ITEM",
+          cost: { materials: 1, sacrifices: 0 },
+          attack: 0,
+          health: 0,
+          rarity: "COMMON",
+          tribes: [],
+          sigils: []
+        }
+      ]
+    };
+
+    const state = {
+      originalConfig: null,
+      creatures: [],
+      items: [],
+      sigils: [],
+      activeTab: "creatures",
+      sourceLoaded: false
+    };
+
+    const rarityRank = { Common: 0, Uncommon: 1, Rare: 2, Boss: 3 };
+    const tribeOptions = [
+      "Plains",
+      "Swamp",
+      "Cave",
+      "Desert",
+      "Frozen",
+      "Ocean Ruins",
+      "Nether Fortress",
+      "Village Raid",
+      "Village Defense",
+      "Crypt",
+      "Ancient City",
+      "End"
+    ];
+    const defaultSigils = [
+      ["FLYING", "Can bypass ground blockers unless countered by reach-style rules. Also used by flying boss identity."],
+      ["REACH", "Reserved as anti-flying defense."],
+      ["GUARDIAN", "Protection/control trait used by durable defenders and board-control units."],
+      ["PACK_TACTICS", "Gains attack from nearby/group pack support. Used by wolf."],
+      ["FOCUS_FIRE", "Attack boost trait for focused attackers. Used by pillager."],
+      ["COMMAND", "Summon or command-style trait. Used by evoker."],
+      ["BLINK", "Mobility trait. Used by enderman."],
+      ["VOID_LOCK", "Locks or pressures board space. Used by shulker."],
+      ["INSTABILITY", "Unstable mobility/tempo trait. Used by endermite."],
+      ["EXPLODE_ON_DEATH", "Triggers death explosion. Used by creeper."],
+      ["POISON", "Applies poison status on hit. Poison disables attack-boost traits."],
+      ["WITHER", "Applies wither status on hit. Wither disables death-trigger traits."],
+      ["BURNING", "Fire-themed attack/status identity."],
+      ["CURSE", "Weakens the target's next attack."],
+      ["MIRE", "Causes the target to skip or lose its next attack opportunity."],
+      ["RESOURCE_ON_DEATH", "Grants material when a player unit dies."],
+      ["WEB_ON_DEATH", "Death trigger that webs/tangles the opposing lane."],
+      ["SPLIT", "Death trigger that spawns a smaller body."],
+      ["GROWTH", "At turn start, max health +1; transforms into its mature target when max health reaches that target."],
+      ["ARMOR", "Reduces the first damage instance by 1."],
+      ["TOKEN", "Generated by another card or battle rule; balance analysis does not treat it as a normal directly playable zero-cost card."],
+      ["SILENT", "Boss item trait applied by wool. Suppresses sound-based boss targeting and action sound."],
+      ["FIREBALL_BLOCK", "Boss item trait applied by fireball block. Can reflect ghast fireballs."]
+    ];
+    const el = id => document.getElementById(id);
+
+    el("loadProjectConfig").addEventListener("click", loadProjectConfig);
+    el("saveProjectConfig").addEventListener("click", saveProjectConfig);
+    el("addCreature").addEventListener("click", addCreature);
+    el("addItem").addEventListener("click", addItem);
+    el("validate").addEventListener("click", () => showValidation(true));
+    for (const id of ["search", "rarityFilter", "typeFilter", "sortMode", "sortDirection"]) {
+      el(id).addEventListener("input", render);
+    }
+    el("applySortOrder").addEventListener("click", applySortToJsonOrder);
+    el("tabCreatures").addEventListener("click", () => switchTab("creatures"));
+    el("tabItems").addEventListener("click", () => switchTab("items"));
+    el("tabSigils").addEventListener("click", () => switchTab("sigils"));
+    el("tabJson").addEventListener("click", () => switchTab("json"));
+    window.addEventListener("message", handleParentMessage);
+
+    function importConfig(config, label) {
+      state.originalConfig = structuredClone(config);
+      state.sigils = Array.isArray(config.sigils) && config.sigils.length
+        ? config.sigils.map(row => ({
+          sigil: normalizeEnumName(row.sigil || row.id || ""),
+          description: row.description || row["Current effect"] || ""
+        })).filter(row => row.sigil)
+        : defaultSigils.map(([sigil, description]) => ({ sigil, description }));
+      const cards = Array.isArray(config.cards) ? config.cards : [];
+      state.creatures = cards.filter(card => normalizeEnumName(card.type || "CREATURE") !== "ITEM").map((card, index) => ({
+        kind: "creature",
+        order: index,
+        id: card.id || "",
+        type: displayEnumName(card.type || "CREATURE"),
+        cost: normalizeCost(card.cost || "0 / 0"),
+        attack: String(card.attack ?? 0),
+        health: String(card.health ?? 1),
+        rarity: displayEnumName(card.rarity || "COMMON"),
+        tribes: asDisplayList(card.tribes),
+        sigils: asEnumList(card.sigils),
+        role: card.role || ""
+      }));
+      state.items = cards.filter(card => normalizeEnumName(card.type || "CREATURE") === "ITEM").map((card, index) => ({
+        kind: "item",
+        order: index,
+        id: card.id || "",
+        type: displayEnumName(card.type || "ITEM"),
+        cost: normalizeCost(card.cost || "0 / 0"),
+        rarity: displayEnumName(card.rarity || "COMMON"),
+        role: card.role || ""
+      }));
+      state.sourceLoaded = true;
+      setStatus(`Loaded <strong>${escapeHtml(label)}</strong>\nBoard cards: ${state.creatures.length}\nItems: ${state.items.length}`);
+      render();
+      showValidation(false);
+    }
+
+    function handleParentMessage(event) {
+      const message = event.data || {};
+      if (message.source !== "infinite-card-balance-dashboard") return;
+      try {
+        if (message.type === "import-config-json") {
+          importConfig(JSON.parse(message.content), message.label || "dashboard");
+          event.source?.postMessage({
+            source: "infinite-card-deck-editor",
+            type: "imported",
+            requestId: message.requestId
+          }, event.origin);
+        } else if (message.type === "export-config-json") {
+          event.source?.postMessage({
+            source: "infinite-card-deck-editor",
+            type: "export-config-json",
+            requestId: message.requestId,
+            content: exportConfigJson()
+          }, event.origin);
+        }
+      } catch (error) {
+        event.source?.postMessage({
+          source: "infinite-card-deck-editor",
+          type: "error",
+          requestId: message.requestId,
+          error: error instanceof Error ? error.message : String(error)
+        }, event.origin);
+      }
+    }
+
+    function normalizeDash(value) {
+      return value && value.trim() !== "-" ? value.trim() : "";
+    }
+
+    function stripCode(value) {
+      return String(value || "").trim().replace(/^`|`$/g, "");
+    }
+
+    function parseListCell(value) {
+      const text = normalizeDash(value);
+      if (!text) return [];
+      return text.split(",")
+        .map(part => stripCode(part.trim()))
+        .filter(Boolean);
+    }
+
+    function normalizeCost(value) {
+      if (typeof value === "object" && value !== null) {
+        return `${Number(value.materials) || 0} / ${Number(value.sacrifices) || 0}`;
+      }
+      const parts = String(value || "0 / 0").split("/").map(part => Number(part.trim()) || 0);
+      return `${parts[0] || 0} / ${parts[1] || 0}`;
+    }
+
+    function normalizeEnumName(value) {
+      return String(value || "").trim().replace(/[-\s]+/g, "_").toUpperCase();
+    }
+
+    function displayEnumName(value) {
+      const normalized = normalizeEnumName(value);
+      if (!normalized) return "";
+      return normalized.split("_").map(part => part.charAt(0) + part.slice(1).toLowerCase()).join("");
+    }
+
+    function asEnumList(value) {
+      if (!Array.isArray(value)) return parseListCell(value).map(normalizeEnumName);
+      return value.map(normalizeEnumName).filter(Boolean);
+    }
+
+    function asDisplayList(value) {
+      if (!Array.isArray(value)) return parseListCell(value).map(displayTribeName);
+      return value.map(displayTribeName).filter(Boolean);
+    }
+
+    function displayTribeName(value) {
+      const normalized = normalizeEnumName(value);
+      if (!normalized) return "";
+      return normalized.split("_").map(part => part.charAt(0) + part.slice(1).toLowerCase()).join(" ");
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      el("tabCreatures").classList.toggle("active", tab === "creatures");
+      el("tabItems").classList.toggle("active", tab === "items");
+      el("tabSigils").classList.toggle("active", tab === "sigils");
+      el("tabJson").classList.toggle("active", tab === "json");
+      el("creaturePanel").classList.toggle("hidden", tab !== "creatures");
+      el("itemPanel").classList.toggle("hidden", tab !== "items");
+      el("sigilPanel").classList.toggle("hidden", tab !== "sigils");
+      el("jsonPanel").classList.toggle("hidden", tab !== "json");
+      render();
+    }
+
+    function filteredCards(cards) {
+      const query = el("search").value.trim().toLowerCase();
+      const rarity = el("rarityFilter").value;
+      const type = el("typeFilter").value;
+      let list = cards.filter(card => {
+        const haystack = Object.values(card).flat().join(" ").toLowerCase();
+        return (!query || haystack.includes(query))
+          && (!rarity || card.rarity === rarity)
+          && (!type || card.type === type);
+      });
+      return sortedCards(list);
+    }
+
+    function sortedCards(cards) {
+      const sort = el("sortMode").value;
+      const direction = el("sortDirection").value === "desc" ? -1 : 1;
+      return [...cards].sort((a, b) => {
+        const primary = compareSortValue(sortValue(a, sort), sortValue(b, sort));
+        if (primary !== 0) return primary * direction;
+        const source = (a.order || 0) - (b.order || 0);
+        if (source !== 0) return source;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
+    }
+
+    function sortValue(card, sort) {
+      const cost = costParts(card.cost);
+      if (sort === "source") return Number(card.order || 0);
+      if (sort === "id") return String(card.id || "");
+      if (sort === "type") return String(card.type || "");
+      if (sort === "rarity") return rarityRank[card.rarity] ?? 99;
+      if (sort === "materials") return cost.materials;
+      if (sort === "sacrifices") return cost.sacrifices;
+      if (sort === "cost") return costValue(card.cost);
+      if (sort === "attack") return Number(card.attack || 0);
+      if (sort === "health") return Number(card.health || 0);
+      if (sort === "totalStats") return Number(card.attack || 0) + Number(card.health || 0);
+      if (sort === "attackHealthDelta") return Number(card.attack || 0) - Number(card.health || 0);
+      if (sort === "sigilCount") return asArray(card.sigils).length;
+      if (sort === "tribeCount") return asArray(card.tribes).length;
+      if (sort === "role") return String(card.role || "");
+      return Number(card.order || 0);
+    }
+
+    function compareSortValue(left, right) {
+      if (typeof left === "number" && typeof right === "number") return left - right;
+      return String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: "base" });
+    }
+
+    function render() {
+      renderCreatures();
+      renderItems();
+      renderSigils();
+      el("jsonPreview").value = exportConfigJson();
+      el("summary").innerHTML = `
+        <span class="pill">${state.creatures.length} creatures</span>
+        <span class="pill">${state.items.length} items</span>
+        <span class="pill">${state.sigils.length} sigils</span>
+        <span class="pill">${allCards().filter(card => card.rarity === "Boss").length} boss</span>
+        <span class="pill">sort: ${escapeHtml(sortLabel())}</span>
+      `;
+    }
+
+    function sortLabel() {
+      const mode = el("sortMode");
+      const direction = el("sortDirection").value === "desc" ? "desc" : "asc";
+      const label = mode.options[mode.selectedIndex]?.textContent || mode.value;
+      return `${label} ${direction}`;
+    }
+
+    function renderCreatures() {
+      const panel = el("creaturePanel");
+      const rows = filteredCards(state.creatures);
+      panel.innerHTML = `<div class="grid">
+        ${header(["ID", "Type", "Cost", "Atk", "HP", "Rarity", "Tribes", "Sigils", "Role", "Actions"])}
+        ${rows.map(card => creatureRow(card)).join("")}
+      </div>`;
+      bindInputs(panel);
+    }
+
+    function renderItems() {
+      const panel = el("itemPanel");
+      const rows = filteredCards(state.items);
+      panel.innerHTML = `<div class="grid items">
+        ${header(["ID", "Type", "Cost", "Rarity", "Role", "Actions"])}
+        ${rows.map(card => itemRow(card)).join("")}
+      </div>`;
+      bindInputs(panel);
+    }
+
+    function renderSigils() {
+      const panel = el("sigilPanel");
+      panel.innerHTML = `<div class="grid sigils">
+        ${header(["Sigil", "Function Description", "Actions"])}
+        ${state.sigils.map(sigil => sigilRow(sigil)).join("")}
+        <div class="cell"><button id="addSigil">Add Sigil</button></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+      </div>`;
+      bindInputs(panel);
+      const add = panel.querySelector("#addSigil");
+      if (add) add.addEventListener("click", addSigil);
+    }
+
+    function header(labels) {
+      return labels.map(label => `<div class="cell head">${label}</div>`).join("");
+    }
+
+    function creatureRow(card) {
+      return `
+        <div class="cell"><input class="card-id" data-id="${card.id}" data-field="id" value="${escapeAttr(card.id)}"></div>
+        <div class="cell"><select data-id="${card.id}" data-field="type">${option("Creature", card.type)}${option("Block", card.type)}</select></div>
+        <div class="cell"><input data-id="${card.id}" data-field="cost" value="${escapeAttr(card.cost)}"></div>
+        <div class="cell"><input type="number" data-id="${card.id}" data-field="attack" value="${escapeAttr(card.attack)}"></div>
+        <div class="cell"><input type="number" data-id="${card.id}" data-field="health" value="${escapeAttr(card.health)}"></div>
+        <div class="cell">${selectRarity(card)}</div>
+        <div class="cell">${multiSelect(card, "tribes", tribeOptions)}</div>
+        <div class="cell">${multiSelect(card, "sigils", sigilOptions())}</div>
+        <div class="cell"><textarea data-id="${card.id}" data-field="role">${escapeHtml(card.role)}</textarea></div>
+        <div class="cell"><button class="danger" data-delete="${card.id}" data-kind="creature">Delete</button></div>
+      `;
+    }
+
+    function itemRow(card) {
+      return `
+        <div class="cell"><input class="card-id" data-id="${card.id}" data-field="id" value="${escapeAttr(card.id)}"></div>
+        <div class="cell"><select data-id="${card.id}" data-field="type">${option("Item", card.type)}${option("Block", card.type)}${option("Creature", card.type)}</select></div>
+        <div class="cell"><input data-id="${card.id}" data-field="cost" value="${escapeAttr(card.cost)}"></div>
+        <div class="cell">${selectRarity(card)}</div>
+        <div class="cell"><textarea data-id="${card.id}" data-field="role">${escapeHtml(card.role)}</textarea></div>
+        <div class="cell"><button class="danger" data-delete="${card.id}" data-kind="item">Delete</button></div>
+      `;
+    }
+
+    function sigilRow(sigil) {
+      return `
+        <div class="cell"><input class="card-id" data-sigil="${sigil.sigil}" data-field="sigil" value="${escapeAttr(sigil.sigil)}"></div>
+        <div class="cell"><textarea data-sigil="${sigil.sigil}" data-field="description">${escapeHtml(sigil.description)}</textarea></div>
+        <div class="cell"><button class="danger" data-delete-sigil="${sigil.sigil}">Delete</button></div>
+      `;
+    }
+
+    function selectRarity(card) {
+      return `<select data-id="${card.id}" data-field="rarity">
+        ${["Common", "Uncommon", "Rare", "Boss"].map(value => option(value, card.rarity)).join("")}
+      </select>`;
+    }
+
+    function option(value, selected) {
+      return `<option${value === selected ? " selected" : ""}>${value}</option>`;
+    }
+
+    function multiSelect(card, field, options) {
+      const selected = new Set(asArray(card[field]));
+      return `<div class="multi-select" data-id="${card.id}" data-multi="${field}">
+        ${options.map(value => `<label title="${escapeAttr(value)}">
+          <input type="checkbox" value="${escapeAttr(value)}"${selected.has(value) ? " checked" : ""}>
+          <span>${escapeHtml(value)}</span>
+        </label>`).join("")}
+      </div>`;
+    }
+
+    function sigilOptions() {
+      return state.sigils.map(row => row.sigil);
+    }
+
+    function bindInputs(root) {
+      root.querySelectorAll("[data-field]").forEach(input => {
+        input.addEventListener("input", () => {
+          if (input.dataset.sigil) {
+            const sigil = state.sigils.find(item => item.sigil === input.dataset.sigil);
+            if (!sigil) return;
+            const oldSigil = sigil.sigil;
+            sigil[input.dataset.field] = input.value.trim();
+            if (input.dataset.field === "sigil") {
+              for (const card of state.creatures) {
+                card.sigils = asArray(card.sigils).map(value => value === oldSigil ? sigil.sigil : value);
+              }
+              root.querySelectorAll(`[data-sigil="${cssEscape(oldSigil)}"]`).forEach(node => node.dataset.sigil = sigil.sigil);
+              render();
+              return;
+            }
+          } else {
+            const card = allCards().find(item => item.id === input.dataset.id);
+            if (!card) return;
+            const oldId = card.id;
+            card[input.dataset.field] = input.dataset.field === "cost" ? normalizeCost(input.value.trim()) : input.value.trim();
+            if (input.dataset.field === "id") {
+              root.querySelectorAll(`[data-id="${cssEscape(oldId)}"]`).forEach(node => node.dataset.id = card.id);
+            }
+          }
+          renderSoft();
+        });
+      });
+      root.querySelectorAll("[data-multi]").forEach(group => {
+        group.querySelectorAll("input[type='checkbox']").forEach(input => {
+          input.addEventListener("change", () => {
+            const card = state.creatures.find(item => item.id === group.dataset.id);
+            if (!card) return;
+            card[group.dataset.multi] = [...group.querySelectorAll("input[type='checkbox']:checked")].map(item => item.value);
+            renderSoft();
+          });
+        });
+      });
+      root.querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", () => {
+          const list = button.dataset.kind === "creature" ? state.creatures : state.items;
+          const index = list.findIndex(card => card.id === button.dataset.delete);
+          if (index >= 0) list.splice(index, 1);
+          render();
+        });
+      });
+      root.querySelectorAll("[data-delete-sigil]").forEach(button => {
+        button.addEventListener("click", () => {
+          const sigil = button.dataset.deleteSigil;
+          state.sigils = state.sigils.filter(item => item.sigil !== sigil);
+          for (const card of state.creatures) {
+            card.sigils = asArray(card.sigils).filter(value => value !== sigil);
+          }
+          render();
+        });
+      });
+    }
+
+    function renderSoft() {
+      el("jsonPreview").value = exportConfigJson();
+      showValidation(false);
+    }
+
+    function addCreature() {
+      const id = uniqueId("new_creature");
+      state.creatures.push({
+        kind: "creature",
+        order: nextOrder(),
+        id,
+        type: "Creature",
+        cost: "1 / 0",
+        attack: "1",
+        health: "1",
+        rarity: "Common",
+        tribes: ["Plains"],
+        sigils: [],
+        role: "New card"
+      });
+      switchTab("creatures");
+    }
+
+    function addItem() {
+      const id = uniqueId("new_item");
+      state.items.push({
+        kind: "item",
+        order: nextOrder(),
+        id,
+        type: "Item",
+        cost: "1 / 0",
+        rarity: "Common",
+        role: "New item"
+      });
+      switchTab("items");
+    }
+
+    function addSigil() {
+      const sigil = uniqueSigil("NEW_SIGIL");
+      state.sigils.push({ sigil, description: "Describe this sigil." });
+      switchTab("sigils");
+    }
+
+    function applySortToJsonOrder() {
+      if (state.activeTab === "sigils" || state.activeTab === "json") {
+        setStatus("Sort order can be applied to Creature Cards or Item Cards. Sigils and JSON preview are not card order tables.");
+        return;
+      }
+      const listName = state.activeTab === "items" ? "items" : "creatures";
+      const sorted = sortedCards(state[listName]);
+      sorted.forEach((card, index) => card.order = index);
+      state[listName] = sorted;
+      render();
+      setStatus(`Applied current ${escapeHtml(sortLabel())} order to ${listName}. Saved cards.json will use this order.`);
+    }
+
+    function nextOrder() {
+      return Math.max(-1, ...allCards().map(card => card.order || 0)) + 1;
+    }
+
+    function uniqueId(base) {
+      const existing = new Set(allCards().map(card => card.id));
+      let id = base;
+      let suffix = 2;
+      while (existing.has(id)) id = `${base}_${suffix++}`;
+      return id;
+    }
+
+    function allCards() {
+      return [...state.creatures, ...state.items];
+    }
+
+    function asArray(value) {
+      if (Array.isArray(value)) return value;
+      return parseListCell(value);
+    }
+
+    function uniqueSigil(base) {
+      const existing = new Set(state.sigils.map(row => row.sigil));
+      let id = base;
+      let suffix = 2;
+      while (existing.has(id)) id = `${base}_${suffix++}`;
+      return id;
+    }
+
+    function exportConfigJson() {
+      return JSON.stringify(exportConfig(), null, 2) + "\n";
+    }
+
+    function exportConfig() {
+      return {
+        schemaVersion: 1,
+        sigils: state.sigils.map(row => ({
+          sigil: normalizeEnumName(row.sigil),
+          description: row.description || ""
+        })),
+        cards: [
+          ...state.creatures.map(cardToConfig),
+          ...state.items.map(cardToConfig)
+        ]
+      };
+    }
+
+    function cardToConfig(card) {
+      const cost = costParts(card.cost);
+      return {
+        id: card.id,
+        type: normalizeEnumName(card.type || (card.kind === "item" ? "ITEM" : "CREATURE")),
+        cost: {
+          materials: cost.materials,
+          sacrifices: cost.sacrifices
+        },
+        attack: Number(card.attack) || 0,
+        health: Number(card.health) || 0,
+        rarity: normalizeEnumName(card.rarity || "COMMON"),
+        tribes: asArray(card.tribes).map(normalizeEnumName),
+        sigils: asArray(card.sigils).map(normalizeEnumName),
+        role: card.role || ""
+      };
+    }
+
+    function costParts(cost) {
+      const parts = String(cost || "0 / 0").split("/").map(part => Number(part.trim()) || 0);
+      return { materials: parts[0] || 0, sacrifices: parts[1] || 0 };
+    }
+
+    function costValue(cost) {
+      const parts = costParts(cost);
+      return parts.materials * 100 + parts.sacrifices * 1000;
+    }
+
+    function num(value) {
+      return Number.isFinite(Number(value)) ? String(Number(value)) : "0";
+    }
+
+    async function loadProjectConfig() {
+      try {
+        const response = await fetch("/api/cards/load");
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || response.statusText);
+        }
+        importConfig(JSON.parse(payload.content), "project cards.json");
+      } catch (error) {
+        const message = error && error.message ? error.message : String(error);
+        setStatus(`Project load requires the local dashboard server.\nOpen http://127.0.0.1:8765/cards or /card-editor, then retry.\n${escapeHtml(message)}`);
+      }
+    }
+
+    async function saveProjectConfig() {
+      try {
+        const response = await fetch("/api/cards/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json;charset=utf-8" },
+          body: exportConfigJson()
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || response.statusText);
+        }
+        setStatus(`Saved project cards.json:\n${escapeHtml(payload.path || "")}`);
+      } catch (error) {
+        const message = error && error.message ? error.message : String(error);
+        setStatus(`Direct project save requires the local dashboard server.\nOpen http://127.0.0.1:8765/cards or /card-editor, then retry.\n${escapeHtml(message)}`);
+      }
+    }
+
+    function showValidation(verbose) {
+      const messages = [];
+      const ids = new Map();
+      for (const card of allCards()) {
+        if (!/^[a-z0-9_]+$/.test(card.id)) messages.push(`${card.id || "(blank id)"}: ID should use lowercase snake_case.`);
+        ids.set(card.id, (ids.get(card.id) || 0) + 1);
+        if (!/^\d+\s*\/\s*\d+$/.test(normalizeCost(card.cost))) messages.push(`${card.id}: cost should be "materials / sacrifices".`);
+        if (!["Common", "Uncommon", "Rare", "Boss"].includes(card.rarity)) messages.push(`${card.id}: rarity is not recognized.`);
+        if (card.kind === "creature" && Number(card.health) <= 0) messages.push(`${card.id}: board cards need positive health.`);
+      }
+      for (const [id, count] of ids) {
+        if (id && count > 1) messages.push(`${id}: duplicate ID.`);
+      }
+      if (messages.length) {
+        setStatus(`Validation found ${messages.length} issue(s):\n` + messages.slice(0, 12).join("\n") + (messages.length > 12 ? "\n..." : ""));
+      } else if (verbose) {
+        setStatus("Validation passed. No obvious card table issues.");
+      }
+      return messages;
+    }
+
+    function setStatus(html) {
+      el("status").innerHTML = html;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    function cssEscape(value) {
+      if (window.CSS && CSS.escape) return CSS.escape(value);
+      return String(value).replace(/"/g, '\\"');
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "version": "affix_review_v6_project_grounded",
+  "review_goal": "optimize_for_current_cards_and_sigils",
+  "overall_assessment": {
+    "summary": "v5 脱离当前卡牌生态，使用了过强通用惩罚、未实现 UI/管线和过多新状态。本版收敛为当前 4 lane、低攻生物多、飞行用户少、移动生态小、死亡触发有限的项目可落地版本。",
+    "main_risks": [
+      "大范围 ATK-2 会让大量低攻单位失去行动意义，因此改为每次攻击 -1 或只禁用 FLYING/移动。",
+      "移动类词缀只应针对 BLINK/INSTABILITY 或轻量 lane 标记。",
+      "Token 和死亡触发必须限制每回合次数、全场上限，并排除 TOKEN。",
+      "后续 AI 不应发明 MaterialManager、SkyTintManager、FirstStrikeSigil 等当前项目不存在的抽象。"
+    ],
+    "recommended_next_step": "当前代码首批只实现 horde、reinforcements、rich_vein，先验证它们在冒险流程和 balanceTest 中的表现；eye_of_the_storm、quicksand 需要 lane-state/UI 状态后再进入 second_pass；blood_moon 和 sculk_infection 留到更晚；enchantment_glitch 暂停实现。"
+  },
+  "first_pass_affixes": [
+    {
+      "id": "horde",
+      "name_zh": "尸潮",
+      "rule": "前 4 个敌方回合，敌方抽取 incoming 时低费普通生物权重提高；高费/牺牲生物权重降低。incoming 上限不变。",
+      "grounding": "利用 zombie、skeleton、silverfish、rabbit、cod 等现有低费生物制造早期密度。"
+    },
+    {
+      "id": "reinforcements",
+      "name_zh": "增援",
+      "rule": "战斗开始时，敌方牌库底部加入 2 张当前主题的低费普通生物。战斗胜利奖励金币 +1。",
+      "grounding": "适合已有主题低费池，不需要新增卡牌。"
+    },
+    {
+      "id": "rich_vein",
+      "name_zh": "富矿",
+      "rule": "从第 3 回合开始，玩家每回合材料上限额外 +1；敌方 incoming 预算轻微提高。首两回合不生效。",
+      "grounding": "让高费卡更容易登场，但避免开局突然加速。"
+    }
+  ],
+  "rejected_or_deferred": [
+    {
+      "id": "eye_of_the_storm",
+      "decision": "second_pass_lane_state",
+      "reason": "需要预告和持续 lane 状态展示；当前首批先不引入 lane-state 运行时。"
+    },
+    {
+      "id": "quicksand",
+      "decision": "second_pass_lane_state",
+      "reason": "需要单位实例的一次性入场状态记录；当前首批先不引入额外单位状态追踪。"
+    },
+    {
+      "id": "enchantment_glitch",
+      "decision": "reject_as_normal_affix",
+      "reason": "当前卡牌身份高度依赖少量 sigil，替换整副牌会否定构筑和主题。"
+    },
+    {
+      "id": "unstable_redstone",
+      "decision": "second_pass",
+      "reason": "资源波动影响手感，且当前没有独立 MaterialManager；需要先设计 hook。"
+    },
+    {
+      "id": "blood_moon",
+      "decision": "second_pass",
+      "reason": "incoming 上限 +1 已经很强，首版不应叠加攻击或双倍伤害。"
+    },
+    {
+      "id": "sculk_infection",
+      "decision": "second_pass",
+      "reason": "需要新增 token 和防递归死亡触发。"
+    }
+  ]
+}

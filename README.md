@@ -1,62 +1,86 @@
 # Infinite Card
 
-Infinite Card is a Minecraft 1.20.1 Fabric mod that turns card combat into an in-world roguelike PvE experience. Players draw cards, place creature cards onto board lanes, sacrifice units, use item cards, trigger sigils, and fight themed enemies and bosses directly inside the Minecraft world.
+Infinite Card is a Minecraft 1.20.1 Fabric mod that turns Minecraft creatures
+into cards and places card combat inside the world. Build a deck from your
+warehouse, place creatures on a four-lane board, sacrifice units, use item
+cards, trigger Sigils, and progress through roguelike events, elites, and Boss
+battles.
 
-This repository is the public project page for Infinite Card. The mod is proprietary software; source code and internal development assets are not published here.
+## Current Release Package
 
-## Current Status
+`beta-08011401` is the current prepared snapshot. This release focuses on the
+Adventure/PvE loop and the first complete Chaos system pass:
 
-Infinite Card is currently in beta. Core card battles, roguelike runs, themed enemy decks, bosses, events, affixes, card pool UI, BGM, and player-facing configuration are implemented, but balance and content are still being refined.
+- Warehouse-backed Adventure deck profiles with difficulty-specific ordinary
+  and Chaos card limits.
+- Deterministic depth-based Chaos activation with hidden route rebuilding.
+- In-run Awakening and Superposition trials plus post-run Chaos Codex rituals.
+- Five boundary Sigils: Gray Area, Shabriri's Grape, Transcendent Ascension,
+  Zero-Sum Wager, and Life Link.
+- Expanded Village Raid events, captain cards, Illusioner encounters, and a
+  seven-wave raid battle.
+- Card phase/source inspection, persistent card instances, wax-seal retention,
+  and seven independent Chaos-system Sigil icons.
+
+Adventure and Competitive/PvP are the current formal entry points. Expedition
+and Siege remain implemented for compatibility and development, but are not
+available through normal mode selection in this snapshot.
 
 ## Requirements
 
 - Minecraft `1.20.1`
-- Fabric Loader
-- Fabric API
-- Java version compatible with Minecraft 1.20.1
+- Fabric Loader `0.18.4`
+- Fabric API `0.92.7+1.20.1`
+- Infinite Card `beta-08011401`
 
-## Basic Play
+Install Fabric API and the Infinite Card jar in the instance's `mods` folder.
+For multiplayer, install the same versions on the server and clients.
 
-Start a run in-game with:
+## Start Playing
+
+Start an Adventure run from the in-game mode controls, or use:
 
 ```mcfunction
 /ic run start
 ```
 
-The mod creates an in-world card battle board. Use barrels, bells, card items, board lanes, and spawned units to play battles. See the player Wiki for full rules, cards, sigils, bosses, events, server config, and recovery commands:
+The player Wiki covers installation, deck construction, combat, events, Bosses,
+Chaos, configuration, and recovery commands:
 
-[Player Wiki](docs/player_wiki/README.md)
+- [Player Wiki](docs/player_wiki/README.md)
+- [Quick Start](docs/player_wiki/getting_started.md)
+- [Battle Rules](docs/player_wiki/battle_rules.md)
+- [Chaos System](docs/player_wiki/chaos_system.md)
+- [Server Configuration And Commands](docs/player_wiki/server_config_commands.md)
 
-The short legacy entry page is still available here:
+## Release Material
 
-[Quick Player Guide](docs/user_guide.md)
+- [Changelog](docs/CHANGELOG.md)
+- [beta-08011401 release record](assets/release_records/beta-08011401/release.json)
+- [Release checklist](assets/release_records/beta-08011401/qa_checklist.md)
+- [Screenshot checklist](assets/release_records/beta-08011401/screenshots/README.md)
 
-## Screenshots
-
-![Ocean ruins battle board](docs/screenshots/ocean-ruins-battle.png)
-
-![Ghast boss battle](docs/screenshots/ghast-boss-battle.png)
-
-![Crypt battle with affixes](docs/screenshots/crypt-affix-battle.png)
-
-![Current card pool GUI](docs/screenshots/card-pool-gui.png)
-
-![Mob almanac](docs/screenshots/mob-almanac.png)
+![Chaos-system Sigils](assets/release_records/beta-08011401/screenshots/08_chaos_sigils_overview.png)
 
 ## Configuration
 
-Server owners and players can configure supported global defaults such as startup behavior, default language, difficulty, and BGM.
-
-[Player Global Config](docs/wiki/player_global_config.md)
+Server owners can configure supported defaults such as language, difficulty,
+startup behavior, and BGM. See [Player Global Config](docs/wiki/player_global_config.md).
 
 ## License
 
-Infinite Card is distributed under a proprietary license. You may download, install, play, stream, review, and include unmodified official releases in modpacks under the conditions described in the license.
+Infinite Card is distributed under a proprietary license. You may download,
+install, play, stream, review, and include unmodified official releases in
+modpacks under the conditions described in the license.
 
-Redistributing modified versions, extracting assets for other projects, or presenting unofficial derivatives as official versions is not permitted without written permission.
+Redistributing modified versions, extracting assets for other projects, or
+presenting unofficial derivatives as official versions is not permitted without
+written permission.
 
 [License](LICENSE.txt)
 
-## Issues And Feedback
+## Feedback
 
-Use the project's GitHub Issues page for bug reports and feedback once the public repository is available.
+Use GitHub Issues for bug reports and feedback. Include the mod version
+(`beta-08011401`), Minecraft/Fabric versions, the mode, and the relevant log
+excerpt when reporting a problem.

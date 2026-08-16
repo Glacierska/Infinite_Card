@@ -34,9 +34,7 @@ config/infinite_card/config.json
   "defaultDifficulty": "intern",
   "allowPlayerDifficultySelection": true,
   "defaultBgmEnabled": true,
-  "allowPlayerBgmToggle": true,
-  "defaultFeedbackPromptsEnabled": true,
-  "allowPlayerFeedbackToggle": true
+  "allowPlayerBgmToggle": true
 }
 ```
 
@@ -46,12 +44,10 @@ config/infinite_card/config.json
 | --- | --- |
 | `enabledOnStartup` | 服务器启动时 Infinite Card 是否默认启用。 |
 | `defaultLanguage` | 未保存语言偏好的玩家默认使用的语言。当前支持 `zh_cn` 和 `en_us`，默认 `zh_cn`。 |
-| `defaultDifficulty` | 新玩家默认难度，可用 `newcomer`、`intern`、`veteran`。 |
+| `defaultDifficulty` | 新玩家默认难度，可用 `newcomer`、`intern`、`veteran`、`master`。 |
 | `allowPlayerDifficultySelection` | 是否允许玩家在游戏内自行切换难度。关闭后强制使用 `defaultDifficulty`。 |
 | `defaultBgmEnabled` | 新玩家默认是否开启 Infinite Card BGM。 |
 | `allowPlayerBgmToggle` | 是否允许玩家自行开关 BGM。关闭后强制使用 `defaultBgmEnabled`。 |
-| `defaultFeedbackPromptsEnabled` | 新玩家默认是否开启反馈问卷提示。 |
-| `allowPlayerFeedbackToggle` | 是否允许玩家自行开关反馈问卷提示。关闭后强制使用 `defaultFeedbackPromptsEnabled`。 |
 
 ## 命令
 

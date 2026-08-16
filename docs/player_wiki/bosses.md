@@ -42,7 +42,7 @@ Boss 战不完全使用普通 pressure 胜负。Boss 有独立血量、Bossbar�
 | --- | --- |
 | 目标 | 击败 Wither。 |
 | 威胁 | Wither 可用 skull lane 制造直接伤害或单位伤害。 |
-| 状态 | `WITHER` 会造成持续伤害并禁用死亡触发。 |
+| 状态 | `WITHER` 不造成持续伤害，会禁用死亡爆炸、分裂、虫蚀、死亡产资源和死亡丝缠绕。 |
 | 战斗压力 | Wither Boss 会通过增援和持续消耗考验清场能力。 |
 | 学习点 | 死亡触发构筑并非永远可靠，需要防凋零。 |
 
@@ -68,4 +68,3 @@ Boss 战不完全使用普通 pressure 胜负。Boss 有独立血量、Bossbar�
 /ic battle boss wither
 /ic battle boss dragon
 ```
-
