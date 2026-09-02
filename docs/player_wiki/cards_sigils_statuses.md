@@ -33,12 +33,12 @@
 | `enderman` | 生物 | 2/1 | 1/3 | Rare | End | `BLINK` |
 | `evoker` | 生物 | 3/1 | 2/4 | Rare | Village Raid | `COMMAND` |
 | `vex` | 生物 | 0/0 | 0/1 | Uncommon | Village Raid, End | `FLYING`, `TOKEN` |
-| `pillager_captain` | 生物 | 3/0 | 2/3 | Rare | Village Raid | `FOCUS_FIRE`, `RAID_BANNER` |
-| `vindicator_captain` | 生物 | 3/1 | 4/3 | Rare | Village Raid | `RAID_BANNER` |
-| `evoker_captain` | 生物 | 4/1 | 2/4 | Rare | Village Raid | `COMMAND`, `RAID_BANNER` |
-| `ravager_captain` | 生物 | 4/2 | 5/6 | Rare | Village Raid | `RAID_BANNER` |
+| `pillager_captain` | 生物 | 3/0 | 2/3 | Legendary | Village Raid | `FOCUS_FIRE`, `RAID_BANNER` |
+| `vindicator_captain` | 生物 | 3/1 | 4/3 | Legendary | Village Raid | `RAID_BANNER` |
+| `evoker_captain` | 生物 | 4/1 | 2/4 | Legendary | Village Raid | `COMMAND`, `RAID_BANNER` |
+| `ravager_captain` | 生物 | 4/2 | 5/6 | Legendary | Village Raid | `RAID_BANNER` |
 | `illusioner` | 生物 | 3/1 | 1/4 | Rare | Village Raid | `CHAOS` |
-| `illusioner_captain` | 生物 | 4/1 | 2/4 | Rare | Village Raid | `CHAOS`, `RAID_BANNER` |
+| `illusioner_captain` | 生物 | 4/1 | 2/4 | Legendary | Village Raid | `CHAOS`, `RAID_BANNER` |
 | `magma_cube` | 生物 | 2/1 | 2/2 | Uncommon | Nether Fortress | `SPLIT`, `BURNING` |
 | `magma_cubelet` | 生物 | 0/0 | 1/1 | Common | Nether Fortress | `TOKEN`；由岩浆怪分裂生成 |
 | `iron_golem` | 生物 | 3/1 | 3/6 | Rare | Village Defense | `GUARDIAN` |
@@ -111,7 +111,7 @@
 | `TRANSCENDENT_ASCENSION` | 首次生成时获得基础生命 50%/100%/150%/200% 的来源标记伤害吸收（金血），总耐久为 150%/200%/250%/300%；普通伤害经护甲处理后先扣金血，真伤绕过护甲与金血。原有净化和临时 Debuff 免疫机制保留，高熵权会扩展给友方。 |
 | `ZERO_SUM_WAGER` | 每个所属方回合开始时，双方各有 50% 概率承担 2/3/5/8 点真伤。己方从持有者自身开始，敌方从对位开始；溢出伤害按左、右向外追债。 |
 | `LIFE_LINK` | 将 50%/75%/100%/100% 的普通伤害按距离由近到远转移给其他存活友方，无法承担的余量返回持有者；真伤不转移。熵权 3、4 还会转移 Debuff。 |
-| `DISSONANCE` | 失调：叠相标记。通过混沌接触后，单位在一对同类 Sigil 间不稳定切换；每个控制方回合开始时只激活其中一个。 |
+| `DISSONANCE` | 失调：叠相标记。通过混沌接触后，单位在同类型 Sigil 中等概率抽取副词条；每次所属方行动结束时锁定其中一个，头顶只显示当前生效词条。 |
 
 以上五种越界 Sigil 已注册规则、存档和混沌法典投放，不会进入普通卡池或普通奖励。生物头顶将普通 Sigil 与越界 Sigil 分成两行显示，五种越界 Sigil 使用互不相同的颜色，名称后以 `I` / `II` / `III` / `IV` 显示当前超越系数。完整相变与解锁规则见 [混沌系统](chaos_system.md)。
 

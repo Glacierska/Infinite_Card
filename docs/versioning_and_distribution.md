@@ -5,8 +5,8 @@
 - Minecraft: `1.20.1`
 - Fabric Loader: `0.18.4`
 - Fabric API: `0.92.7+1.20.1`
-- Active candidate: `beta-08011401`
-- Expected jar: `Infinite_Card-beta-08011401.jar`
+- Active formal release: `2.0`
+- Expected jar: `Infinite_Card-2.0.jar`
 
 ## Snapshot Rule
 

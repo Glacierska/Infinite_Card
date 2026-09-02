@@ -98,12 +98,12 @@ Rule of thumb:
 | `enderman` | Creature | 2 / 1 / 0 | 1 | 3 | Rare | End | `BLINK` | End mobility/control body |
 | `evoker` | Creature | 3 / 1 / 0 | 2 | 4 | Rare | Village Raid | `COMMAND` | Summoner-style elite caster |
 | `vex` | Creature | 0 / 0 / 0 | 0 | 1 | Uncommon | Village Raid | `FLYING`, `TOKEN` | Evoker summon token |
-| `pillager_captain` | Creature | 3 / 0 / 0 | 2 | 3 | Rare | Village Raid | `FOCUS_FIRE`, `RAID_BANNER` | Banner raid ranged leader |
-| `vindicator_captain` | Creature | 3 / 1 / 0 | 4 | 3 | Rare | Village Raid | `RAID_BANNER` | Banner melee raid leader |
-| `evoker_captain` | Creature | 4 / 1 / 0 | 2 | 4 | Rare | Village Raid | `COMMAND`, `RAID_BANNER` | Banner summoner leader |
-| `ravager_captain` | Creature | 4 / 2 / 0 | 5 | 6 | Rare | Village Raid | `RAID_BANNER` | Heavy banner bruiser |
+| `pillager_captain` | Creature | 3 / 0 / 0 | 2 | 3 | Legendary | Village Raid | `FOCUS_FIRE`, `RAID_BANNER` | Banner raid ranged leader |
+| `vindicator_captain` | Creature | 3 / 1 / 0 | 4 | 3 | Legendary | Village Raid | `RAID_BANNER` | Banner melee raid leader |
+| `evoker_captain` | Creature | 4 / 1 / 0 | 2 | 4 | Legendary | Village Raid | `COMMAND`, `RAID_BANNER` | Banner summoner leader |
+| `ravager_captain` | Creature | 4 / 2 / 0 | 5 | 6 | Legendary | Village Raid | `RAID_BANNER` | Heavy banner bruiser |
 | `illusioner` | Creature | 3 / 1 / 0 | 1 | 4 | Rare | Village Raid | `CHAOS` | Debuff caster |
-| `illusioner_captain` | Creature | 4 / 1 / 0 | 2 | 4 | Rare | Village Raid | `CHAOS`, `RAID_BANNER` | Banner chaos caster |
+| `illusioner_captain` | Creature | 4 / 1 / 0 | 2 | 4 | Legendary | Village Raid | `CHAOS`, `RAID_BANNER` | Banner chaos caster |
 | `magma_cube` | Creature | 2 / 1 / 0 | 2 | 2 | Uncommon | Nether Fortress | `SPLIT`, `BURNING` | Nether split/fire unit |
 | `magma_cubelet` | Creature | 0 / 0 / 0 | 1 | 1 | Common | Nether Fortress | `TOKEN` | Generated only when a magma cube splits |
 | `iron_golem` | Creature | 3 / 1 / 0 | 3 | 6 | Rare | Village Defense | `GUARDIAN` | Heavy defender |

@@ -8,30 +8,31 @@ battles.
 
 ## Current Release Package
 
-`beta-08011401` is the current prepared snapshot. This release focuses on the
-Adventure/PvE loop and the first complete Chaos system pass:
+`2.0` is the current formal release. It completes the current Chaos Codex and
+Adventure/PvE update line:
 
 - Warehouse-backed Adventure deck profiles with difficulty-specific ordinary
   and Chaos card limits.
 - Deterministic depth-based Chaos activation with hidden route rebuilding.
-- In-run Awakening and Superposition trials plus post-run Chaos Codex rituals.
+- In-run Awakening and Superposition trials plus recoverable post-run Chaos
+  Codex rituals through Transgression I and II.
 - Five boundary Sigils: Gray Area, Shabriri's Grape, Transcendent Ascension,
-  Zero-Sum Wager, and Life Link.
-- Expanded Village Raid events, captain cards, Illusioner encounters, and a
-  seven-wave raid battle.
+  Zero-Sum Wager, and Life Link, each with its own Roman-numeral level.
+- Data-driven Village Raid and Swamp Corruption event packs with eight events,
+  two choices per event, and four independently resolved exits per choice.
 - Card phase/source inspection, persistent card instances, wax-seal retention,
   and seven independent Chaos-system Sigil icons.
 
 Adventure and Competitive/PvP are the current formal entry points. Expedition
 and Siege remain implemented for compatibility and development, but are not
-available through normal mode selection in this snapshot.
+available through normal mode selection in this release.
 
 ## Requirements
 
 - Minecraft `1.20.1`
 - Fabric Loader `0.18.4`
 - Fabric API `0.92.7+1.20.1`
-- Infinite Card `beta-08011401`
+- Infinite Card `2.0`
 
 Install Fabric API and the Infinite Card jar in the instance's `mods` folder.
 For multiplayer, install the same versions on the server and clients.
@@ -56,11 +57,11 @@ Chaos, configuration, and recovery commands:
 ## Release Material
 
 - [Changelog](docs/CHANGELOG.md)
-- [beta-08011401 release record](assets/release_records/beta-08011401/release.json)
-- [Release checklist](assets/release_records/beta-08011401/qa_checklist.md)
-- [Screenshot checklist](assets/release_records/beta-08011401/screenshots/README.md)
+- [2.0 GitHub release page](docs/release_2.0.md)
+- [Theme pack event format](docs/content_theme_packs.md)
 
-![Chaos-system Sigils](assets/release_records/beta-08011401/screenshots/08_chaos_sigils_overview.png)
+The 2.0 social-platform copy and screenshot checklist are kept in the local
+publishing bundle for the platform submission.
 
 ## Configuration
 
@@ -82,5 +83,5 @@ written permission.
 ## Feedback
 
 Use GitHub Issues for bug reports and feedback. Include the mod version
-(`beta-08011401`), Minecraft/Fabric versions, the mode, and the relevant log
+(`2.0`), Minecraft/Fabric versions, the mode, and the relevant log
 excerpt when reporting a problem.

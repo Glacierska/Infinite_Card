@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.1 - 2026-08-31
+
+### Added
+
+- Integrated the Mire Toad into the normal Swamp Adventure Boss route and connected the Plains Frontier story pack to normal runs.
+- Added shared Boss player-health rules: Newcomer `18`, Intern `16`, Veteran `14`, Master and Infinite `12`.
+
+### Changed
+
+- Village Raid now restores `1` player health after each cleared wave, without exceeding the active difficulty cap.
+- Removed Flower cards from the Village Raid side deck. The base side deck now contains `8` Villagers and `3` Bread; event rewards that previously added Flowers now add Villagers.
+
+### Fixed
+
+- Completed Village Raid event exits and normal-route Boss routing for the Swamp theme.
+- Updated outdated side-deck regression expectations after the Flower-to-Villager change.
+
+## 2.0 - 2026-08-19
+
+### Added
+
+- Added the Chaos system: card-instance identity, staged Chaos phases, deterministic route activation, dynamic research routes, Dead Sea Scroll chapters, Chaos Codex rituals, and Transgression Phase II.
+- Added the boundary Sigils and their persistence, source tracking, combat effects, colored overhead display, and dedicated icons.
+- Added data-driven Village Raid and Swamp Corruption story packs with branching events, testimonies, causal flags, and Boss modifiers.
+- Added Chaos-aware Adventure deck construction, difficulty rules, and RunBrowse card-strength and theme-spawn analysis.
+
+### Changed
+
+- Reworked Dissonance, Disorder, and Transgression rolls so phase transitions replace the source card and use the current random Sigil rules.
+- Updated card inspection to show phase, source, rarity, wrapped attributes, special headers, and instance data separately.
+- Kept Adventure and Competitive as the formal playable modes while Expedition and Siege remain debug-supported.
+
+### Fixed
+
+- Fixed ritual slot state, transformation persistence, stale Sigil data, one-run transformation limits, and warehouse restoration.
+- Fixed Slime/Magma Cube token splitting, inaccessible card delivery, main-deck Chicken leakage, card model overlaps, and Chaos Codex naming.
+- Fixed research-route coverage and RunBrowse startup issues caused by stale dashboard integration.
+
 ## beta-08011401 - 2026-08-15
 
 ### Added

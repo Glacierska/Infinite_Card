@@ -92,7 +92,7 @@ Boss 不必被替换，但会被故事线染色。
 
 如果最终为 Village Raid Boss：
 
-- `village_defense` 高：副牌堆额外获得 `villager`、`flower` 或 `bread`。
+- `village_defense` 高：副牌堆额外获得 `villager` 或 `bread`；花由场上村民在回合结束时产出。
 - `raid_threat` 高：第 4-7 波 captain 权重增加。
 - `wild_corruption` 高：部分波次混入蜘蛛、蠹虫、史莱姆，代表村庄环境失控。
 - `ancient_echo` 高：提高 `illusioner` 和 `evoker` 压力，混沌 debuff 更明显。
@@ -304,7 +304,7 @@ Village Raid 是平行故事线的第一套内容包。它的目标是让玩家�
 选项 A：护送村民
 
 - 故事：玩家保护村民撤离，留下愿意参战的民兵。
-- 效果：获得 `villager` 或 `flower`。
+- 效果：获得 `villager`。
 - 故事线：`village_defense +2`。
 - Flag：`villagers_evacuated`。
 - Boss 影响：Village Raid Boss 副牌堆额外加入 1 张 `villager`。
@@ -315,7 +315,7 @@ Village Raid 是平行故事线的第一套内容包。它的目标是让玩家�
 - 效果：获得 `bread` 或金币。
 - 故事线：`village_defense +1`，`raid_threat +1`。
 - Flag：`village_fortified`。
-- Boss 影响：Village Raid Boss 副牌堆额外加入 1 张 `flower` 或 `bread`。
+- Boss 影响：Village Raid Boss 副牌堆额外加入 1 张 `villager`；若防线值不足，则改为 1 张 `bread`。
 
 选项 B 高风险变体：诱敌入村
 
@@ -409,7 +409,7 @@ vindicator
 | Story / Flag | Boss 修正 |
 | --- | --- |
 | `villagers_evacuated` | 副牌堆额外加入 1 张 `villager`。 |
-| `village_fortified` | 副牌堆额外加入 1 张 `flower` 或 `bread`。 |
+| `village_fortified` | 防线值足够时副牌堆额外加入 1 张 `villager`，否则加入 1 张 `bread`。 |
 | `banner_burned` | 第 4-6 波 captain 数量保持基础，不额外提高。 |
 | `stolen_banner` | 第 4-6 波额外提高 captain 权重。 |
 | `learned_illusion` | 第 5-7 波提高 `illusioner` 或 `illusioner_captain` 权重。 |
@@ -431,7 +431,7 @@ vindicator
 
 1. 普通战斗按最高参数混入 1-2 张主题敌人。
 2. Village Raid 精英战从三个模板中按权重选择。
-3. Boss 副牌堆根据 flag 增加支援牌。
+3. Boss 副牌堆根据 flag 增加村民或面包支援；花不直接进入副牌堆，由场上村民在回合结束时产出。
 
 第三阶段：展示
 

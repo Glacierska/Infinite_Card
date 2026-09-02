@@ -40,7 +40,15 @@
 
 主题包不能绕过模式边界：PvP 不应引入 PvE Boss 随机压迫，Expedition 不应继承棋盘压力，Siege 不应把 Adventure run 奖励直接写入仓库。
 
-## 3. PvP 官方定制构筑
+## 3. Adventure 事件格式 v2
+
+每个主题包固定提供 8 个事件；每个事件恰好有 A、B 两个选项；每个选项配置 4 个独立出口。玩家选择选项后，运行时从该选项的出口列表中随机确定一个出口，并使用出口自己的文本键和影响列表。
+
+标准出口分别为：压力增加并获得该主题随机 Rare 牌、金币增加并获得该主题随机 Uncommon 牌、压力降低并获得该主题随机普通牌、金币增加并获得该主题随机普通牌。主题卡池缺少指定稀有度时，回退到该主题当前可用的最高稀有度。
+
+当前 Adventure 事件包资源为 `village_raid`、`swamp_corruption`、`ocean_ruins`、`plains_frontier`、`nether_fortress`、`crypt`、`end`、`ancient_city`；四个老 Boss 主题新增的事件叙事位于各自的 `*_narrative.json`。每个包均按 8×2×4 契约提供独立事件、主题出口和本地化叙事。解析和出口随机结算由 `RunEventLibrary`、`RunEventResolver` 负责，并按最终 Boss 主题路由；物理事件节点的主题不会覆盖最终 Boss 主题卡池。
+
+## 4. PvP 官方定制构筑
 
 Competitive / PvP 中的主题包内容优先以“官方定制构筑”出现。
 
@@ -94,11 +102,11 @@ Competitive / PvP 中的主题包内容优先以“官方定制构筑”出现�
 }
 ```
 
-## 4. 首个主题包：Village Raid
+## 5. 首个主题包：Village Raid
 
 `village_raid` 是第一套主题包。它围绕村庄被袭击、灾厄旗帜、幻术扰乱和最终波次防守展开。
 
-### 4.1 包级边界
+### 5.1 包级边界
 
 | 项目 | 方案 |
 | --- | --- |
@@ -108,9 +116,10 @@ Competitive / PvP 中的主题包内容优先以“官方定制构筑”出现�
 | 核心卡牌 | `pillager`、`vindicator`、`pillager_captain`、`vindicator_captain`、`evoker`、`evoker_captain`、`illusioner`、`ravager`、`villager`、`flower`、`iron_golem`。 |
 | 明确排除 | `witch` 暂不进入该包。 |
 | 核心机制 | `RAID_BANNER` 相邻友方 +1 攻击、`CHAOS` 随机 debuff、村民/花/铁傀儡防线链。 |
+| 事件主题边界 | 每个事件必须显式列出允许出现的主题；基础权重不能让事件跨主题进入候选池，回退事件同样受此约束。 |
 | 美术边界 | 只使用现有授权贴图或用户明确提供的贴图；没有授权时不得自行 AI 创作新贴图。 |
 
-### 4.2 Adventure / PvE 对齐
+### 5.2 Adventure / PvE 对齐
 
 Adventure 负责讲清楚主题包的故事线：
 
@@ -118,11 +127,11 @@ Adventure 负责讲清楚主题包的故事线：
 - 精英模板：`raid_banner_patrol`、`illusion_ambush`、`evoker_vanguard`。
 - Boss：不做传统单体 Boss，替换为与原版袭击匹配的波次战。
 - 最终战 UI：显示波次和玩家血量，不显示敌方压力。
-- 限定支援：`villager`、`flower`、`iron_golem` 作为村庄袭击战限定防御链。
+- 限定支援：`villager` 每个玩家回合结束时产出一枝 `flower`；场上 `flower` 与相邻村民满足条件后，再消耗手牌中四枝花（合计五枝）转化为 `iron_golem`。
 
 Adventure 的目标是让玩家先理解村庄袭击的因果：求援、侦察、旗帜、幻术、撤离和最终防守。
 
-### 4.3 Competitive / PvP 官方构筑
+### 5.3 Competitive / PvP 官方构筑
 
 PvP 不做 Village Raid Boss，也不引入随机事件链。主题包向 PvP 提供官方定制构筑，但不会替代玩家自造构筑系统。
 
@@ -154,7 +163,7 @@ PvP 侧约束：
 - 每套构筑必须能镜像对战，不依赖先后手随机优势。
 - 后续若做赛季，可直接把某个主题包的一组官方构筑设为赛季池。
 
-### 4.4 Expedition 对齐
+### 5.4 Expedition 对齐
 
 Expedition 应把 Village Raid 变成真实世界任务链：
 
@@ -173,7 +182,7 @@ Expedition 的重点不是在棋盘上复现波次，而是让玩家在 Minecraf
 
 当前已实现第一条 `raider_outpost_scout` 任务链：玩家连续侦察两个随机灾厄地标，清理携带原版武器的巡逻队，从真实容器中回收巡逻记录和旗帜调令，再返回锚点撤离。运行时包含侦察塔、道路检查点和信号营地三种可恢复结构；`Banner Recovery`、`Caged Villagers` 与 `Illusion Trail` 仍属于后续内容。
 
-### 4.5 Siege 对齐
+### 5.5 Siege 对齐
 
 Siege 是 Village Raid 最自然的承载模式，应成为该主题包第二优先实现方向。
 
@@ -187,7 +196,7 @@ Siege 是 Village Raid 最自然的承载模式，应成为该主题包第二优
 
 Siege 中的 `RAID_BANNER` 不建议全图生效。它应转译为局部指挥光环，例如队长附近 4-6 格的袭击单位获得攻击增益，方便玩家通过击杀队长解除压力。
 
-### 4.6 开发调试入口
+### 5.6 开发调试入口
 
 以下命令只在开发环境或显式开启 `infinite_card.debugContent` 时注册：
 
@@ -203,7 +212,7 @@ Siege 中的 `RAID_BANNER` 不建议全图生效。它应转译为局部指挥�
 - `expedition`：以 Zombie 身份进入 `raider_outpost_scout`。
 - `siege`：创建单人村口防线据点，核心为钟，保留完整 BUILD 时间与三波，预选 `bell_signal`。
 
-## 5. 第二个主题包：Swamp Corruption
+## 6. 第二个主题包：Swamp Corruption
 
 `swamp_corruption`（沼泽腐化）是继 `village_raid` 后的第二个可调试主题包。它围绕毒、泥沼控制、蝌蚪成长、史莱姆分裂和污染补给展开；四个模式使用同一套主题语义，但不共享模式状态。
 
@@ -216,7 +225,7 @@ Siege 中的 `RAID_BANNER` 不建议全图生效。它应转译为局部指挥�
 
 主题边界：本包首版不新增贴图，不自动生成未经授权的 AI 美术资源；`witch` 只保留在已定义的 Adventure 沼泽内容中，不作为 Village Raid 内容引入。主题包调试入口不代表正式投放，所有入口继续受 `DebugContent.enabled()` 保护。
 
-### 5.1 调试入口
+### 6.1 调试入口
 
 ```mcfunction
 /ic debug swamp_corruption adventure
@@ -227,7 +236,7 @@ Siege 中的 `RAID_BANNER` 不建议全图生效。它应转译为局部指挥�
 
 四个入口分别启动沼泽精英战、官方 PvP 构筑、沼泽失落补给远征和预选泥沼陷阱的据守完整流程；Siege debug 保留 BUILD 时间与三波。
 
-## 6. 实现记录与后续深化
+## 7. 实现记录与后续深化
 
 沼泽腐化首版已经完成四模式的最小可运行接入：
 
@@ -243,12 +252,14 @@ Siege 中的 `RAID_BANNER` 不建议全图生效。它应转译为局部指挥�
 
 `village_raid` 与 `swamp_corruption` 均已具备四模式入口后，再评估 `nether_fortress` 等下一个主题包。
 
-## 7. 后续主题包候选
+## 8. 后续主题包候选
 
 | pack_id | 中文名 | 核心方向 |
 | --- | --- | --- |
-| `nether_fortress` | 下界要塞 | 燃烧、凋零、烈焰、岩浆分裂。 |
-| `ancient_echo` | 远古回响 | 诅咒、混沌、潜声、空间压迫。 |
+| `nether_fortress` | 下界要塞 | 燃烧、凋零、烈焰、岩浆。Adventure 事件包已完成。 |
+| `crypt` | 墓穴 | 亡语、凋零、骷髅、死亡遗物。Adventure 事件包已完成。 |
+| `end` | 末地 | 虚空、传送、末影、潜影贝。Adventure 事件包已完成。 |
+| `ancient_city` | 古城 | 潜声、诅咒、监守者、音波。Adventure 事件包已完成。 |
 | `end_shift` | 末地错位 | 传送、封锁、飞行、末影成长。 |
 
 每个候选主题包都必须先写清四模式对齐表，再决定是否进入代码实现。

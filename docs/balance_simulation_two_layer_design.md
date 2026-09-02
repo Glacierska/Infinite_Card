@@ -208,11 +208,30 @@ $$
 
 单局 `BattleSimulator` 仍然保留，但它现在是完整 run 模拟的底层战斗执行器，也可用于旧的战斗矩阵 CLI 调试。
 
-每场战斗内部的出怪节奏由配置文件控制：
+模拟器每场战斗内部的出怪节奏由配置文件控制；正式 Adventure 战斗由运行时
+`ThemeEnemyIntentPlanner` 调用相同的 `SpawnValuePacingPlanner`，避免分析器和游戏实际节奏分离：
 
 ```text
-balance/spawn_pacing.json
+balance/spawn_value_pacing.json
 ```
+
+配置不再声明固定双怪回合。难度、深度、主题和节点类型共同生成本场
+`expectedValue`，每回合按下式更新压力债务：
+
+$$
+D_{t+1}=D_t+V_{actual}-V_{expected}
+$$
+
+默认回合先安排一个敌人；单怪后的债务低于负阈值时追加第二个敌人，债务高于
+正阈值时安排空回合恢复。正负阈值的绝对值为
+`expectedValue * ratioAt(turn)`，ratio 在战斗过程中先上升再下降。配置同时限制
+连续双怪与连续空回合的次数，防止校准参数制造不可读的尖峰。
+
+校准报告中的终局债务使用本场 `expectedValue` 归一化，避免不同难度、深度和
+节点的绝对值不可直接比较。Yendor 指标只统计“敌人已经出现在 Incoming，但因
+线路被占而连续四回合无法部署”的真实阻塞；计划中的空回合以及全部预定敌人已
+处理后的残局不会被误算为出怪节奏故障。门禁同时检查绝对灾难上限和相对当前
+正式配置的回归幅度，防止用一个脱离生产基线的固定阈值拒绝所有候选。
 
 每回合允许压力：
 
@@ -286,13 +305,12 @@ $$
 | $>1.35$ | 过载。 |
 
 ## 4. 报告如何阅读
-报告中新增两块：
+Dashboard 保留两块主要分析：
 
 + `Card Strength Distribution`：展示所有生物卡的 `EnemySpawnValue`、桶内均值、标准差、变异系数和紧凑债务。
-+ `Run Route Diagnostics`：展示各 run probe 的通关率、平均节点数、平均战斗数、最终牌组大小，以及高频路线节点的胜率和压力。
++ `Theme Spawn Analysis`：展示各主题的实际路线胜率、平均压力，以及普通/精英场景的期望价值、ratio 曲线和连续波次限制。
 
 读取顺序：
 
 1. 先看 `Card Strength Distribution`，判断卡牌相对强度是否离散。
-2. 再看 `Card Relative Strength Ranking`，候选排序只说明卡牌强度分布是否变好。
-3. 最后看 `Run Route Diagnostics`，如果通关率异常但卡牌分布健康，应优先调整出怪节奏、路线难度、奖励节奏或 `balance/spawn_pacing.json`。
+2. 再看 `Theme Spawn Analysis`。如果通关率异常但卡牌分布健康，应优先调整价值债务出怪节奏、路线难度、奖励节奏或 `balance/spawn_value_pacing.json`。

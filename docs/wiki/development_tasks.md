@@ -21,6 +21,13 @@ This is the living task board for near-term Infinite Card development.
 - New top difficulties must extend the existing ladder instead of replacing or silently retuning lower tiers. Each addition needs explicit starting pressure, starter deck, enemy density, affix frequency, localization, persistence compatibility, and a balance probe.
 - PvP remains symmetric and does not inherit PvE difficulty multipliers. PvP difficulty should come from deck construction, opponents, matchmaking, and format rules.
 
+### Formal Animation Debug Retention
+
+- The Chaos Codex ritual and Adventure Card Pack opening use their vanilla-container animation implementations in formal gameplay.
+- Keep `/ic debug chaos ritual_animation` and `/ic debug card_pack animation`, their handlers, client screens, timelines, and focused tests for later visual and audio tuning.
+- Formal handlers remain registered independently from `DebugContent`; Debug screens may replay, while formal screens commit state first, play once, and return to the owning GUI.
+- Closing a formal animation early must never roll back, repeat, or duplicate the committed ritual or locked card-pack results.
+
 ### P0 User-Dictated Priorities
 
 P0 only records and refines directions explicitly dictated by the project owner. Do not add inferred P0 items here; optimization is limited to clarifying wording, scope boundaries, dependencies, and execution order.
@@ -47,6 +54,10 @@ For P0-03 through P0-06, “complete” means the owner-requested concept or arc
 3. Keep Expedition and Siege source, configuration, persistence, and debug boundaries compatible without adding new gameplay depth.
 4. Continue to exclude debug-only commands, items, and preview assets from formal builds.
 5. When the owner restores the paused modes, remove the temporary directive and re-plan Expedition and Siege as separate development tracks.
+
+### Official Server Architecture Baseline
+
+Official-server work follows [the official server architecture record](../official_server_architecture.md). It is a separate staged track: release and permission baseline, controlled battle-slot world, account/warehouse/economy/message data boundary, authoritative PvE, authoritative PvP, then operations. It must not re-enable Expedition or Siege, alter `assets/` or `tools/` publication policy, or automatically rewrite existing player saves.
 
 ### Existing Backlog
 

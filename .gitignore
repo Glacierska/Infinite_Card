@@ -28,6 +28,15 @@ docs/story_packs/*
 docs/wiki/*
 !docs/wiki/*.md
 
+# Official server bootstrap documentation and scripts. The Fabric installer
+# binary remains ignored; operators should download the matching server files.
+!server/
+server/*
+!server/README.md
+!server/start-server.ps1
+!server/install-server.ps1
+!server/protocol-v1.md
+
 # Publishing scratch files. Curated release PNGs remain allowed above.
 
 # OS files

@@ -325,7 +325,7 @@
       <div class="side-block">
         <label>
           Search
-          <input id="search" placeholder="id, tribe, sigil, role">
+          <input id="search" placeholder="id, theme/tribe, sigil, role">
         </label>
         <label>
           Rarity
@@ -456,16 +456,17 @@
     };
 
     const rarityRank = { Common: 0, Uncommon: 1, Rare: 2, Boss: 3 };
+    // Canonical 10 BattleTheme values used by the game. Keep this list aligned
+    // with the adventure theme system; Frozen and Village Defense are not
+    // adventure themes and are intentionally excluded from this editor.
     const tribeOptions = [
       "Plains",
       "Swamp",
       "Cave",
       "Desert",
-      "Frozen",
       "Ocean Ruins",
       "Nether Fortress",
       "Village Raid",
-      "Village Defense",
       "Crypt",
       "Ancient City",
       "End"
@@ -715,7 +716,7 @@
       const panel = el("creaturePanel");
       const rows = filteredCards(state.creatures);
       panel.innerHTML = `<div class="grid">
-        ${header(["ID", "Type", "Cost", "Atk", "HP", "Rarity", "Tribes", "Sigils", "Role", "Actions"])}
+        ${header(["ID", "Type", "Cost", "Atk", "HP", "Rarity", "Themes / Tribes", "Sigils", "Role", "Actions"])}
         ${rows.map(card => creatureRow(card)).join("")}
       </div>`;
       bindInputs(panel);
