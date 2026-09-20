@@ -8,8 +8,9 @@ battles.
 
 ## Current Release Package
 
-`2.0` is the current formal release. It completes the current Chaos Codex and
-Adventure/PvE update line:
+`2.0` is the current formal release line. The latest build is `09011401`
+(`beta-09011401`). It completes the current Chaos Codex and Adventure/PvE
+update line:
 
 - Warehouse-backed Adventure deck profiles with difficulty-specific ordinary
   and Chaos card limits.
@@ -50,23 +51,17 @@ Chaos, configuration, and recovery commands:
 
 - [Player Wiki](docs/player_wiki/README.md)
 - [Quick Start](docs/player_wiki/getting_started.md)
+- [Competitive PvP](docs/player_wiki/competitive.md)
 - [Battle Rules](docs/player_wiki/battle_rules.md)
+- [Encyclopedia And Almanac](docs/player_wiki/encyclopedia.md)
 - [Chaos System](docs/player_wiki/chaos_system.md)
 - [Server Configuration And Commands](docs/player_wiki/server_config_commands.md)
-
-## Release Material
-
-- [Changelog](docs/CHANGELOG.md)
-- [2.0 GitHub release page](docs/release_2.0.md)
-- [Theme pack event format](docs/content_theme_packs.md)
-
-The 2.0 social-platform copy and screenshot checklist are kept in the local
-publishing bundle for the platform submission.
 
 ## Configuration
 
 Server owners can configure supported defaults such as language, difficulty,
-startup behavior, and BGM. See [Player Global Config](docs/wiki/player_global_config.md).
+startup behavior, and BGM. See the
+[server configuration guide](docs/player_wiki/server_config_commands.md).
 
 ## License
 
@@ -79,6 +74,10 @@ presenting unofficial derivatives as official versions is not permitted without
 written permission.
 
 [License](LICENSE.txt)
+
+## Support
+
+Development support information is available on the [Afdian page](爱发电.md).
 
 ## Feedback
 

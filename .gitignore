@@ -1,44 +1,18 @@
 # Public repository mode
-# This repository is intended as a public project page, not a source release.
-# Ignore everything by default, then allow only public-facing files.
+# GitHub exposes only the project page, license, support page, and player Wiki.
+# .gitignore itself is the required technical exception that preserves this policy.
 *
 
 !.gitignore
 !README.md
 !LICENSE.txt
+!爱发电.md
 
 !docs/
 docs/*
-!docs/README.md
-!docs/CHANGELOG.md
-!docs/*.md
-!docs/*.json
-!docs/*.html
-!docs/ui_style_and_story_mode.md
-!docs/mode_system_design.md
-!docs/long_term_roadmap.md
 !docs/player_wiki/
-docs/player_wiki/*
-!docs/player_wiki/*.md
-!docs/story_packs/
-docs/story_packs/*
-!docs/story_packs/*.md
-!docs/card_art_pipeline.md
-!docs/wiki/
-docs/wiki/*
-!docs/wiki/*.md
+!docs/player_wiki/**
 
-# Official server bootstrap documentation and scripts. The Fabric installer
-# binary remains ignored; operators should download the matching server files.
-!server/
-server/*
-!server/README.md
-!server/start-server.ps1
-!server/install-server.ps1
-!server/protocol-v1.md
-
-# Publishing scratch files. Curated release PNGs remain allowed above.
-
-# OS files
+# Local source, builds, server files, design notes, tooling, and IDE state stay private.
 .DS_Store
 Thumbs.db

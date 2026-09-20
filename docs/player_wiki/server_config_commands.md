@@ -12,9 +12,7 @@ config/infinite_card/config.json
 
 如果是自定义客户端或服务器实例，路径在该实例目录下。
 
-详细字段说明见：
-
-[Player Global Config](../wiki/player_global_config.md)
+配置由服务端权威读取。修改后使用 `/ic config reload`；若校验失败，应保留上一份可用配置并查看服务端日志。不要从客户端提交或覆盖服务器配置。
 
 ## 常见配置项
 

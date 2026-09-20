@@ -80,6 +80,7 @@
 - `SPLIT`
 - `INFEST`
 - `RESOURCE_ON_DEATH`
+- `SACRIFICE_ON_DEATH`
 - `WEB_ON_DEATH`
 
 `WITHER` 会禁用这些死亡触发，但不造成回合开始持续伤害。

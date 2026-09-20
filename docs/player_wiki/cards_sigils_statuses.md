@@ -21,8 +21,8 @@
 | `slime` | 生物 | 2/0 | 1/2 | Common | Swamp | `SPLIT` |
 | `slimelet` | 生物 | 0/0 | 1/1 | Common | Swamp | `TOKEN` |
 | `spider` | 生物 | 1/1 | 1/2 | Common | Cave | `WEB_ON_DEATH` |
-| `husk` | 生物 | 2/0 | 1/1 | Common | Desert | `ARMOR` |
-| `drowned` | 生物 | 2/0 | 1/3 | Common | Ocean Ruins | - |
+| `husk` | 生物 | 3/0 | 2/2 | Common | Desert | `ARMOR` |
+| `drowned` | 生物 | 3/1 | 3/2 | Common | Ocean Ruins | `PIERCING` |
 | `cave_spider` | 生物 | 1/1 | 1/2 | Uncommon | Cave | `POISON` |
 | `witch` | 生物 | 2/1 | 1/5 | Uncommon | Swamp | `POISON` |
 | `blaze` | 生物 | 2/0 | 2/2 | Uncommon | Nether Fortress | `FLYING`, `BURNING` |
@@ -30,9 +30,9 @@
 | `vindicator` | 生物 | 2/1 | 3/2 | Uncommon | Village Raid | - |
 | `wither_skeleton` | 生物 | 2/1 | 2/2 | Uncommon | Nether Fortress | `WITHER` |
 | `stray` | 生物 | 2/1 | 1/3 | Uncommon | Frozen | `CURSE` |
-| `enderman` | 生物 | 2/1 | 1/3 | Rare | End | `BLINK` |
+| `enderman` | 生物 | 2/1 | 1/3 | Rare | End, Swamp | `BLINK` |
 | `evoker` | 生物 | 3/1 | 2/4 | Rare | Village Raid | `COMMAND` |
-| `vex` | 生物 | 0/0 | 0/1 | Uncommon | Village Raid, End | `FLYING`, `TOKEN` |
+| `vex` | 生物 | 0/0 | 2/1 | Uncommon | Village Raid, End | `FLYING`, `TOKEN` |
 | `pillager_captain` | 生物 | 3/0 | 2/3 | Legendary | Village Raid | `FOCUS_FIRE`, `RAID_BANNER` |
 | `vindicator_captain` | 生物 | 3/1 | 4/3 | Legendary | Village Raid | `RAID_BANNER` |
 | `evoker_captain` | 生物 | 4/1 | 2/4 | Legendary | Village Raid | `COMMAND`, `RAID_BANNER` |
@@ -46,11 +46,11 @@
 | `warden` | 生物 | 4/3 | 6/10 | Boss | Ancient City | - |
 | `wither` | 生物 | 4/3 | 4/22 | Boss | Crypt, Nether Fortress | `FLYING`, `WITHER` |
 | `pig` | 生物 | 1/0 | 1/3 | Common | Plains | - |
-| `sheep` | 生物 | 1/0 | 1/2 | Common | Plains | - |
+| `sheep` | 生物 | 0/1 | 1/2 | Common | Plains | `HYPNOSIS` |
 | `cow` | 生物 | 2/0 | 2/3 | Common | Plains | - |
 | `bee` | 生物 | 1/0 | 1/1 | Common | Plains | `POISON` |
 | `wolf` | 生物 | 2/0 | 2/2 | Common | Plains, Frozen | `PACK_TACTICS` |
-| `zombie_villager` | 生物 | 2/0 | 1/2 | Common | Plains, Crypt | - |
+| `zombie_villager` | 生物 | 2/0 | 1/2 | Common | Plains, Crypt | `SACRIFICE_ON_DEATH` |
 | `bat` | 生物 | 0/0 | 1/1 | Common | Crypt, Cave, Ancient City | `FLYING` |
 | `silverfish` | 生物 | 1/0 | 1/1 | Common | Crypt, Cave, Ancient City | `INFEST` |
 | `silverfish_larva` | 生物 | 0/0 | 0/1 | Common | Crypt, Cave, Ancient City | `TOKEN` |
@@ -96,13 +96,16 @@
 | `BURNING` | 造成伤害后点燃存活目标 1 回合。 |
 | `CURSE` | 造成伤害后使目标下一次攻击 -1。 |
 | `MIRE` | 造成伤害后使目标陷入泥沼。 |
+| `HYPNOSIS` | 造成伤害后使目标催眠。处于催眠状态的生物不能被献祭。若目标血量归零，则保持在场但不再阻挡对位；延迟期间该生物不能进行任何行动，并在第二个催眠施加方回合行动前死亡。 |
 | `CHAOS` | 造成伤害后，随机将既有负面状态施加给一个存活敌方单位。 |
 | `RESOURCE_ON_DEATH` | 玩家单位死亡时获得 1 材料。 |
+| `SACRIFICE_ON_DEATH` | 玩家单位死亡时获得 1 点献祭。 |
 | `WEB_ON_DEATH` | 死亡时网住正对单位，使其跳过下一次攻击。 |
 | `SPLIT` | 死亡后在原 lane 生成小型衍生物。 |
 | `INFEST` | 死亡后在相邻空 lane 生成 `silverfish_larva`。 |
 | `GROWTH` | 每个玩家回合开始生命和生命上限 +1，达到成体生命上限时变形成体。当前蝌蚪成长为青蛙。 |
-| `ARMOR` | 第一次受到伤害时减少 1 点伤害。 |
+| `ARMOR` | 完全免疫第一次受到的普通攻击伤害；真伤仍会绕过护甲。 |
+| `PIERCING` | 攻击造成的全部伤害作为真伤，绕过护甲和伤害吸收；若被攻击单位因此死亡，溢出伤害直接结算给对方玩家，攻击敌方单位时则结算给 Boss。 |
 | `TOKEN` | 标记衍生物，不代表可直接构筑的普通 0 费牌。 |
 | `SILENT` | Boss 道具相关，主要用于 Warden 声音机制。 |
 | `FIREBALL_BLOCK` | Boss 道具相关，用于 Ghast 火球反弹。 |
@@ -127,15 +130,15 @@
 | --- | --- | --- |
 | Burning | `BURNING`、部分 Boss 机制 | 回合开始受到 1 点伤害。 |
 | 癫火 | `SHABRIRI_GRAPE` | 每个持有者所属方回合开始时，对除持有者外的全部友方各造成 1 点真伤；不施加或复用 `BURNING`。 |
-| Poison | `POISON` | 目标下一次攻击时禁用 `PACK_TACTICS`、`FOCUS_FIRE`、`RAID_BANNER`、`COMMAND`，攻击后移除。 |
-| Wither | `WITHER`、部分 Boss 机制 | 不造成持续伤害；禁用亡语触发：`EXPLODE_ON_DEATH`、`SPLIT`、`INFEST`、`RESOURCE_ON_DEATH`、`WEB_ON_DEATH`。 |
+| Poison | `POISON` | 目标下一次攻击时禁用 `PACK_TACTICS`、`FOCUS_FIRE`、`RAID_BANNER`、`COMMAND`、`BURNING`，攻击后移除。 |
+| Wither | `WITHER`、部分 Boss 机制 | 不造成持续伤害；禁用亡语触发：`EXPLODE_ON_DEATH`、`SPLIT`、`INFEST`、`RESOURCE_ON_DEATH`、`SACRIFICE_ON_DEATH`、`WEB_ON_DEATH`。 |
 | Mire | `MIRE`、部分 Boss 机制 | 目标下一次攻击时禁用 `FLYING`、`BLINK`、`INSTABILITY`、`VOID_LOCK`，攻击后移除，不跳过基础攻击。 |
 | Webbed | `WEB_ON_DEATH`、部分词缀或机制 | 跳过下一次攻击，然后移除。 |
 | Cursed | `CURSE`、部分 Boss 机制 | 下一次攻击 -1，然后移除。 |
 
 ## 重要交互
 
-- `WITHER` 可以阻止史莱姆分裂、蠹虫虫蚀、蜘蛛死亡网住、鸡死亡产材料和苦力怕死亡爆炸。
+- `WITHER` 可以阻止史莱姆分裂、蠹虫虫蚀、蜘蛛死亡网住、鸡死亡产材料、僵尸村民死亡产献祭和苦力怕死亡爆炸。
 - 超凡升天的金血只吸收经护甲处理后的普通伤害；癫火与零和赌契的真伤都会绕过金血。
 - 灰域会沿来源标记停用越界 Sigil 已产生的持续效果；数值保留，解除沉默后恢复。名称浮标以橙色显示夏波莉莉的附加贯穿伤，并用罗马数字显示越界 Buff 的熵权。
 - 灰域沉默状态显示为 `[图标 * ∞]`；生命联结被灰域沉默时立即停止伤害和 Debuff 转移。
