@@ -48,6 +48,17 @@
 常用命令包括：
 
 ```mcfunction
+/ic game pvp invite <玩家>
+/ic game pvp accept <挑战者>
+/ic game pvp reject <挑战者>
+/ic game pvp ready
+/ic game pvp status
+/ic game pvp surrender
+/ic game pvp cancel
+/ic game exit
+/ic spectate <玩家>
+/ic spectate status
+/ic spectate stop
 /ic duel <玩家>
 /ic duel deck <牌组ID>
 /ic duel ready

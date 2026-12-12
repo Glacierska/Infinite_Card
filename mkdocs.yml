@@ -1,0 +1,47 @@
+site_name: Infinite Card 玩家 Wiki
+site_url: https://glacierska.github.io/Infinite_Card/
+repo_url: https://github.com/Glacierska/Infinite_Card
+repo_name: Glacierska/Infinite_Card
+docs_dir: docs/player_wiki
+site_dir: build/player-wiki
+theme:
+  name: material
+  language: zh
+  logo: icon.png
+  favicon: icon.png
+  font: false
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+    - scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+  features:
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+plugins:
+  - search:
+      lang: [zh, en]
+extra_css:
+  - wiki.css
+nav:
+  - 玩家指南: README.md
+  - 安装与开始: getting_started.md
+  - 路线与局外流程: run_flow.md
+  - 竞技对战: competitive.md
+  - 战斗规则: battle_rules.md
+  - 卡牌、印记与状态: cards_sigils_statuses.md
+  - 百科全书与图鉴: encyclopedia.md
+  - 混沌系统: chaos_system.md
+  - Boss 机制: bosses.md
+  - 事件与战斗词缀: events_affixes.md
+  - 服主配置与命令: server_config_commands.md

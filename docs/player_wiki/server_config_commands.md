@@ -28,14 +28,27 @@ config/infinite_card/config.json
 ## 玩家常用命令
 
 ```mcfunction
-/ic run start
-/ic run state
-/ic run map
-/ic run abandon
+/ic game status
+/ic game pve start
+/ic game pve status
+/ic game pve abandon
+/ic game pvp invite <玩家>
+/ic game pvp accept <挑战者>
+/ic game pvp ready
+/ic game pvp status
+/ic game pvp surrender
+/ic game exit
+/ic spectate <玩家>
+/ic spectate status
+/ic spectate stop
 /ic lang
 /ic lang zh_cn
 /ic lang en_us
 ```
+
+`/ic game` 是 PvE/PvP 的统一命令入口。`pve` 和 `pvp` 分支分别进入对应游戏类型；`/ic game status` 同时显示当前模式、PvE 周目和 PvP 会话状态；`/ic game exit` 会按实际运行状态选择出口：准备阶段或待处理邀请取消 PvP，战斗中的 PvP 投降，PvE 周目则放弃当前周目。旧版 `/ic duel ...` 仍保留兼容。
+
+`/ic spectate <玩家>` 是统一观战入口。系统根据目标玩家当前处于 PvE 还是 PvP 棋盘自动判定，并将观战者传送到对应棋盘的观察位；`/ic spectate stop` 会退出观战并恢复进入前的位置、游戏模式和热栏。观战 PvE 时可使用 `/ic spectate pool` 查看目标的卡池。
 
 ## 服主和恢复命令
 

@@ -41,14 +41,14 @@
 | Ancient City / Warden | `BAT x2`、`SILVERFISH x2`、`ENDERMAN x2`、`CREEPER`、`SKELETON` |
 | Crypt / Wither | `ZOMBIE`、`ZOMBIE_VILLAGER x2`、`BAT`、`SILVERFISH`、`STRAY`、`WITHER_SKELETON`、`CREEPER` |
 | End / Ender Dragon | `ENDERMITE x3`、`ENDERMAN x3`、`SHULKER x2` |
-| Village Raid | 使用七波固定牌池，不使用该主题的普通 Boss 牌池 |
+| Village Raid | 按七个阶段分别生成敌方阵容，见村庄袭击章节 |
 
 ### 出怪节奏
 
 - 玩家支援副牌库本身不出怪；出怪牌池通过敌方 `incoming` 进入棋盘。道具资源也不参与抽牌。
 - 普通主题战和 Ghast、Warden、Wither、末影龙、腐沼巨蟾、狼王的单体 Boss 关，都使用 `ThemeEnemyIntentPlanner` 的价值债务排程，`incoming` 容量均为 `2`。牌会先生成带目标回合的 intent，再在敌方回合开始时部署；目标 lane 被占用时，该 intent 留在 incoming 等待。
 - 两者的波次决定方式相同，但场景参数不同：普通战使用 `BATTLE` 节点倍率 `1.00`，Boss 关使用 `BOSS` 节点倍率 `0.40`。实际波次还受难度、主题、路线深度、牌面攻击/生命/词条价值和价值债务追赶规则影响，因此 Boss 关不是普通关的同节奏复用。
-- Village Raid 不使用价值债务排程。每波牌表直接生成 intent，按 `visibleTurn + floor(index / 2)` 分配目标回合，最多每回合预告/处理 2 张；本波所有敌方 intent、incoming 和场上单位清空后才开始下一波。
+- Village Raid 按波次生成敌人，每波最多 4 只，每个敌方回合最多从 incoming 进场 2 只。本波所有待进场和场上敌人清空后，才开始下一波。
 
 ## 数值总表（正式路线）
 
@@ -176,19 +176,24 @@ Wither 生命归零立即胜利。
 
 ## Village Raid（村庄袭击）
 
-村庄袭击是独立的七波 Boss 战，不属于 `BossKind` 单体 Boss，也不使用 pressure 胜负。正式路线玩家生命池沿用难度值；每清空一波恢复 `1` 点生命，清空第七波立即胜利。敌方 incoming 仍按普通规则预告和进场，且每波最多保留 1 个带 `RAID_BANNER` 的首领单位。
+村庄袭击按七波清场判胜，清空第 7 波立即胜利。正式路线的玩家生命上限由难度决定，清波时玩家生命维持当前数值。每波最多保留 1 名袭击队长。
 
-### 固定波次构成
+### 波次阵容与预告
 
-| 波次 | 基础敌方牌 |
+每波先确定主要敌人，再按难度和波次预算随机补充随从。剧情条件可以调整阵容。
+
+| 波次 | 默认主要敌人 |
 | ---: | --- |
-| 1 | `PILLAGER`、`ZOMBIE_VILLAGER` |
-| 2 | `PILLAGER`、`ZOMBIE_VILLAGER`、`SKELETON` |
-| 3 | `PILLAGER`、`VINDICATOR`、`ZOMBIE_VILLAGER` |
-| 4 | `PILLAGER_CAPTAIN`、`VINDICATOR`、`SKELETON`、`PILLAGER` |
-| 5 | `EVOKER`、`VINDICATOR_CAPTAIN`、`PILLAGER`、`ILLUSIONER` |
-| 6 | `EVOKER_CAPTAIN`、`ILLUSIONER`、`VINDICATOR`、`PILLAGER_CAPTAIN` |
-| 7 | `RAVAGER`、`EVOKER_CAPTAIN`、`ILLUSIONER_CAPTAIN`、`VINDICATOR_CAPTAIN`、`PILLAGER_CAPTAIN` |
+| 1 | 掠夺者，可随预算补僵尸村民 |
+| 2 | 掠夺者与僵尸村民 |
+| 3 | 卫道士 |
+| 4 | 掠夺者队长，首次带来旗帜增益 |
+| 5 | 唤魔者或幻术师，两者择一 |
+| 6 | 掠夺者队长或卫道士队长，随从可能有唤魔者和幻术师 |
+| 7 | 劫掠兽打头阵，队长随后进场 |
+
+- 第 1 波开战时就有预告。后续每波首批预告亮出后，玩家有完整的行动回合准备。已预告的单位到排定的敌方回合才会进场，目标 lane 被占时继续等待。
+- 第 2、3、7 波前各有 1 个无新敌人进场的准备回合。第 7 波会提前在进场 lane 标出劫掠兽，队长至少晚一回合进场。
 
 ### 玩家补给和村民
 
@@ -208,10 +213,10 @@ Wither 生命归零立即胜利。
 | `village_allied` / `militia_trained` / `ravager_route_fortified` | 额外 1 张村民（后者还会移除第七波 `VINDICATOR_CAPTAIN`） |
 | `defenders_rested` / `defenders_fed` | 额外 `BREAD` |
 | `lured_raiders` | 第 1 波追加 `PILLAGER`，并额外 `TNT` |
-| `supply_line_broken` | 第 1--3 波移除 `PILLAGER`，没有时移除 `SKELETON` |
+| `supply_line_broken` | 第 1～3 波优先移除 1 个 `PILLAGER`，其次移除 1 个 `ZOMBIE_VILLAGER` |
 | `banner_burned` / `stolen_banner` | 第 4 波移除 `PILLAGER_CAPTAIN`；`banner_burned` 还在第 5 波追加它 |
-| `ritual_disrupted` | 第 5--7 波移除 `ILLUSIONER`/`ILLUSIONER_CAPTAIN` |
-| `learned_illusion` 或 `ancient_echo >=4` | 第 5--7 波追加对应 `ILLUSIONER` |
+| `ritual_disrupted` | 第 5 波的特殊单位为 `EVOKER`，第 6 波排除 `ILLUSIONER`，第 7 波排除 `ILLUSIONER_CAPTAIN` |
+| `learned_illusion` 或 `ancient_echo >=4` | 第 5 波的特殊单位为 `ILLUSIONER`，第 6 波在裁剪阵容前补至 2 个 `ILLUSIONER`，第 7 波可加入 `ILLUSIONER_CAPTAIN`。打断仪式时优先应用 `ritual_disrupted` |
 | `raidThreat >=5` | 第 7 波追加 `PILLAGER_CAPTAIN`、`VINDICATOR_CAPTAIN`（仍受首领上限约束） |
 | `reversed_wave_defeated` | 第 7 波移除 `ILLUSIONER_CAPTAIN` |
 | `wildCorruption >=5` | 第 3 波追加 `SPIDER`，第 6 波追加 `SILVERFISH` |

@@ -1,0 +1,18 @@
+:root {
+  --md-primary-fg-color: #064943;
+  --md-primary-fg-color--dark: #063b38;
+  --md-text-font: "Microsoft YaHei", "PingFang SC", system-ui;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #111e21;
+  --md-typeset-a-color: #62d8bc;
+  --md-code-bg-color: #203437;
+}
+.md-header { border-bottom: 2px solid #cda859; }
+.md-header__button.md-logo img { border-radius: 5px; }
+.md-typeset h1 { color: var(--md-default-fg-color); font-weight: 700; }
+.md-typeset h2 { font-weight: 600; }
+.md-typeset p, .md-typeset li { line-height: 1.85; }
+.md-typeset table:not([class]) { display: table; width: 100%; }
+.md-typeset th { background: #11877520; white-space: nowrap; }
+.md-typeset td:first-child { min-width: 7rem; }

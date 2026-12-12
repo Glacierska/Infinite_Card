@@ -1,5 +1,7 @@
 # Infinite Card
 
+**[玩家 Wiki · Player Wiki](https://glacierska.github.io/Infinite_Card/)**
+
 Infinite Card is a Minecraft 1.20.1 Fabric mod that turns Minecraft creatures
 into cards and places card combat inside the world. Build a deck from your
 warehouse, place creatures on a four-lane board, sacrifice units, use item
