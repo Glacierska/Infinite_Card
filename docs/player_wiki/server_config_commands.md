@@ -70,28 +70,6 @@ config/infinite_card/config.json
 - `/ic config path` 显示配置文件路径。
 - `/ic config reload` 重新读取配置。
 
-## 战斗调试命令
-
-这些命令主要用于测试或排查，不建议普通玩家依赖：
-
-```mcfunction
-/ic battle start
-/ic battle state
-/ic battle end
-/ic battle log
-/ic battle rewards
-/ic battle boss ghast
-/ic battle boss warden
-/ic battle boss wither
-/ic battle boss dragon
-/ic battle debug chaos list
-/ic battle debug chaos contact <lane>
-/ic battle debug chaos superposition <lane>
-/ic battle debug chaos boundary <lane> <sigil> <weight>
-```
-
-混沌调试命令只作用于当前战斗中的己方单位。`contact` 和 `superposition` 主动触发叠相；`boundary` 可直接注入 `GRAY_AREA`、`SHABRIRI_GRAPE`、`TRANSCENDENT_ASCENSION`、`ZERO_SUM_WAGER` 或 `LIFE_LINK`，熵权范围为 1-4。失序相的随机池已经接入正式规则，调试命令只用于观察当前状态，不会替代局外法典事务。
-
 ## 发给玩家的最低说明
 
 如果你是服主，发布服务器时至少告诉玩家：
